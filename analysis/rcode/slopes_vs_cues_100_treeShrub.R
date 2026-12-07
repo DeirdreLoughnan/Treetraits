@@ -258,6 +258,21 @@ arrows(
 
 abline(lm(bfs_df_shrub$betaForceSpMean ~ mg_df_shrub$muSpMean), col = "#218380", lwd = 2, lty = 2)
 
+htFit <- lm(bfs_df_shrub$betaForceSpMean ~ mg_df_shrub$muSpMean)
+x_vals <- seq(0, 10, length.out = 200)
+
+lowerFit <- lm(bfs_df_shrub$force25 ~ mg_df_shrub$trait25)
+upperFit <- lm(bfs_df_shrub$force75 ~ mg_df_shrub$trait75)
+
+upperLine <- coef(upperFit)[1] + coef(upperFit)[2] * x_vals
+lowerLine <- coef(lowerFit)[1] + coef(lowerFit)[2] * x_vals
+
+# 4. Shade the area between the two lines using polygon()
+# rgb(..., alpha = 0.2) makes the fill semi-transparent
+polygon(c(x_vals, rev(x_vals)), 
+        c(lowerLine, rev(upperLine)), 
+        col = rgb(0.129, 0.514, 0.502, alpha = 0.25), 
+        border = NA)
 
 arrows(
   mg_df_tree[,"muSpMean"], # x mean
@@ -276,6 +291,20 @@ arrows(
 )
 
 abline(lm(bfs_df_tree$betaForceSpMean ~ mg_df_tree$muSpMean), col = "#8f2d56", lwd = 2, lty = 2)
+
+lowerFit <- lm(bfs_df_tree$force25 ~ mg_df_tree$trait25)
+upperFit <- lm(bfs_df_tree$force75 ~ mg_df_tree$trait75)
+
+upperLine <- coef(upperFit)[1] + coef(upperFit)[2] * x_vals
+lowerLine <- coef(lowerFit)[1] + coef(lowerFit)[2] * x_vals
+
+# 4. Shade the area between the two lines using polygon()
+# rgb(..., alpha = 0.2) makes the fill semi-transparent
+polygon(c(x_vals, rev(x_vals)), 
+        c(lowerLine, rev(upperLine)), 
+        col = rgb(0.561, 0.176, 0.337, alpha = 0.25), 
+        border = NA)
+
 
 text(0.3, 9, "a)", cex = 2)
 
@@ -346,6 +375,25 @@ arrows(
   length = 0, col = "#218380", lwd = 2
 )
 
+abline(lm(bfs_df_shrub$betaForceSpMean ~ mg_df_shrub$muSpMean), col = "#218380", lwd = 2, lty = 2)
+
+htFit <- lm(bfs_df_shrub$betaForceSpMean ~ mg_df_shrub$muSpMean)
+x_vals <- seq(0, 10, length.out = 200)
+
+lowerFit <- lm(bfs_df_shrub$force25 ~ mg_df_shrub$trait25)
+upperFit <- lm(bfs_df_shrub$force75 ~ mg_df_shrub$trait75)
+
+upperLine <- coef(upperFit)[1] + coef(upperFit)[2] * x_vals
+lowerLine <- coef(lowerFit)[1] + coef(lowerFit)[2] * x_vals
+
+# 4. Shade the area between the two lines using polygon()
+# rgb(..., alpha = 0.2) makes the fill semi-transparent
+polygon(c(x_vals, rev(x_vals)), 
+        c(lowerLine, rev(upperLine)), 
+        col = rgb(0.129, 0.514, 0.502, alpha = 0.25), 
+        border = NA)
+
+
 arrows(
   mg_df_tree[,"muSpMean"], # x mean
   bcs_df_tree[,"chill25"], # y 25
@@ -361,6 +409,21 @@ arrows(
   bcs_df_tree[,"betaChillSpMean"],
   length = 0, col = "#8f2d56", lwd = 2
 )
+
+abline(lm(bfs_df_tree$betaForceSpMean ~ mg_df_tree$muSpMean), col = "#8f2d56", lwd = 2, lty = 2)
+
+lowerFit <- lm(bfs_df_tree$force25 ~ mg_df_tree$trait25)
+upperFit <- lm(bfs_df_tree$force75 ~ mg_df_tree$trait75)
+
+upperLine <- coef(upperFit)[1] + coef(upperFit)[2] * x_vals
+lowerLine <- coef(lowerFit)[1] + coef(lowerFit)[2] * x_vals
+
+# 4. Shade the area between the two lines using polygon()
+# rgb(..., alpha = 0.2) makes the fill semi-transparent
+polygon(c(x_vals, rev(x_vals)), 
+        c(lowerLine, rev(upperLine)), 
+        col = rgb(0.561, 0.176, 0.337, alpha = 0.25), 
+        border = NA)
 
 text(0.3, 9, "b)", cex = 2)
 
@@ -429,6 +492,24 @@ arrows(
   length = 0, col = "#218380", lwd = 2
 )
 
+abline(lm(bfs_df_shrub$betaForceSpMean ~ mg_df_shrub$muSpMean), col = "#218380", lwd = 2, lty = 2)
+
+htFit <- lm(bfs_df_shrub$betaForceSpMean ~ mg_df_shrub$muSpMean)
+x_vals <- seq(0, 10, length.out = 200)
+
+lowerFit <- lm(bfs_df_shrub$force25 ~ mg_df_shrub$trait25)
+upperFit <- lm(bfs_df_shrub$force75 ~ mg_df_shrub$trait75)
+
+upperLine <- coef(upperFit)[1] + coef(upperFit)[2] * x_vals
+lowerLine <- coef(lowerFit)[1] + coef(lowerFit)[2] * x_vals
+
+# 4. Shade the area between the two lines using polygon()
+# rgb(..., alpha = 0.2) makes the fill semi-transparent
+polygon(c(x_vals, rev(x_vals)), 
+        c(lowerLine, rev(upperLine)), 
+        col = rgb(0.129, 0.514, 0.502, alpha = 0.25), 
+        border = NA)
+
 arrows(
   mg_df_tree[,"muSpMean"], # x mean
   bps_df_tree[,"photo25"], # y 25
@@ -444,6 +525,21 @@ arrows(
   bps_df_tree[,"betaPhotoSpMean"],
   length = 0, col = "#8f2d56", lwd = 2
 )
+
+abline(lm(bfs_df_tree$betaForceSpMean ~ mg_df_tree$muSpMean), col = "#8f2d56", lwd = 2, lty = 2)
+
+lowerFit <- lm(bfs_df_tree$force25 ~ mg_df_tree$trait25)
+upperFit <- lm(bfs_df_tree$force75 ~ mg_df_tree$trait75)
+
+upperLine <- coef(upperFit)[1] + coef(upperFit)[2] * x_vals
+lowerLine <- coef(lowerFit)[1] + coef(lowerFit)[2] * x_vals
+
+# 4. Shade the area between the two lines using polygon()
+# rgb(..., alpha = 0.2) makes the fill semi-transparent
+polygon(c(x_vals, rev(x_vals)), 
+        c(lowerLine, rev(upperLine)), 
+        col = rgb(0.561, 0.176, 0.337, alpha = 0.25), 
+        border = NA)
 
 ####################
 # DBH
@@ -531,6 +627,24 @@ arrows(
   length = 0, col = "#218380", lwd = 2
 )
 
+abline(lm(bfs_df_shrub$betaForceSpMean ~ mg_df_shrub$muSpMean), col = "#218380", lwd = 2, lty = 2)
+
+htFit <- lm(bfs_df_shrub$betaForceSpMean ~ mg_df_shrub$muSpMean)
+x_vals <- seq(0, 10, length.out = 200)
+
+lowerFit <- lm(bfs_df_shrub$force25 ~ mg_df_shrub$trait25)
+upperFit <- lm(bfs_df_shrub$force75 ~ mg_df_shrub$trait75)
+
+upperLine <- coef(upperFit)[1] + coef(upperFit)[2] * x_vals
+lowerLine <- coef(lowerFit)[1] + coef(lowerFit)[2] * x_vals
+
+# 4. Shade the area between the two lines using polygon()
+# rgb(..., alpha = 0.2) makes the fill semi-transparent
+polygon(c(x_vals, rev(x_vals)), 
+        c(lowerLine, rev(upperLine)), 
+        col = rgb(0.129, 0.514, 0.502, alpha = 0.25), 
+        border = NA)
+
 arrows(
   mg_df_tree[,"muSpMean"], # x mean
   bfs_df_tree[,"force25"], # y 25
@@ -546,6 +660,21 @@ arrows(
   bfs_df_tree[,"betaForceSpMean"],
   length = 0, col = "#8f2d56", lwd = 2
 )
+
+abline(lm(bfs_df_tree$betaForceSpMean ~ mg_df_tree$muSpMean), col = "#8f2d56", lwd = 2, lty = 2)
+
+lowerFit <- lm(bfs_df_tree$force25 ~ mg_df_tree$trait25)
+upperFit <- lm(bfs_df_tree$force75 ~ mg_df_tree$trait75)
+
+upperLine <- coef(upperFit)[1] + coef(upperFit)[2] * x_vals
+lowerLine <- coef(lowerFit)[1] + coef(lowerFit)[2] * x_vals
+
+# 4. Shade the area between the two lines using polygon()
+# rgb(..., alpha = 0.2) makes the fill semi-transparent
+polygon(c(x_vals, rev(x_vals)), 
+        c(lowerLine, rev(upperLine)), 
+        col = rgb(0.561, 0.176, 0.337, alpha = 0.25), 
+        border = NA)
 
 text(0, 9, "g)", cex = 2)
 
@@ -611,6 +740,25 @@ arrows(
   length = 0, col = "#218380", lwd = 2
 )
 
+abline(lm(bfs_df_shrub$betaForceSpMean ~ mg_df_shrub$muSpMean), col = "#218380", lwd = 2, lty = 2)
+
+htFit <- lm(bfs_df_shrub$betaForceSpMean ~ mg_df_shrub$muSpMean)
+x_vals <- seq(0, 10, length.out = 200)
+
+lowerFit <- lm(bfs_df_shrub$force25 ~ mg_df_shrub$trait25)
+upperFit <- lm(bfs_df_shrub$force75 ~ mg_df_shrub$trait75)
+
+upperLine <- coef(upperFit)[1] + coef(upperFit)[2] * x_vals
+lowerLine <- coef(lowerFit)[1] + coef(lowerFit)[2] * x_vals
+
+# 4. Shade the area between the two lines using polygon()
+# rgb(..., alpha = 0.2) makes the fill semi-transparent
+polygon(c(x_vals, rev(x_vals)), 
+        c(lowerLine, rev(upperLine)), 
+        col = rgb(0.129, 0.514, 0.502, alpha = 0.25), 
+        border = NA)
+
+
 arrows(
   mg_df_tree[,"muSpMean"], # x mean
   bcs_df_tree[,"chill25"], # y 25
@@ -626,6 +774,21 @@ arrows(
   bcs_df_tree[,"betaChillSpMean"],
   length = 0, col = "#8f2d56", lwd = 2
 )
+
+abline(lm(bfs_df_tree$betaForceSpMean ~ mg_df_tree$muSpMean), col = "#8f2d56", lwd = 2, lty = 2)
+
+lowerFit <- lm(bfs_df_tree$force25 ~ mg_df_tree$trait25)
+upperFit <- lm(bfs_df_tree$force75 ~ mg_df_tree$trait75)
+
+upperLine <- coef(upperFit)[1] + coef(upperFit)[2] * x_vals
+lowerLine <- coef(lowerFit)[1] + coef(lowerFit)[2] * x_vals
+
+# 4. Shade the area between the two lines using polygon()
+# rgb(..., alpha = 0.2) makes the fill semi-transparent
+polygon(c(x_vals, rev(x_vals)), 
+        c(lowerLine, rev(upperLine)), 
+        col = rgb(0.561, 0.176, 0.337, alpha = 0.25), 
+        border = NA)
 
 
 text(0, 9, "h)", cex = 2)
@@ -690,6 +853,24 @@ arrows(
   length = 0, col = "#218380", lwd = 2
 )
 
+abline(lm(bfs_df_shrub$betaForceSpMean ~ mg_df_shrub$muSpMean), col = "#218380", lwd = 2, lty = 2)
+
+htFit <- lm(bfs_df_shrub$betaForceSpMean ~ mg_df_shrub$muSpMean)
+x_vals <- seq(0, 10, length.out = 200)
+
+lowerFit <- lm(bfs_df_shrub$force25 ~ mg_df_shrub$trait25)
+upperFit <- lm(bfs_df_shrub$force75 ~ mg_df_shrub$trait75)
+
+upperLine <- coef(upperFit)[1] + coef(upperFit)[2] * x_vals
+lowerLine <- coef(lowerFit)[1] + coef(lowerFit)[2] * x_vals
+
+# 4. Shade the area between the two lines using polygon()
+# rgb(..., alpha = 0.2) makes the fill semi-transparent
+polygon(c(x_vals, rev(x_vals)), 
+        c(lowerLine, rev(upperLine)), 
+        col = rgb(0.129, 0.514, 0.502, alpha = 0.25), 
+        border = NA)
+
 arrows(
   mg_df_tree[,"muSpMean"], # x mean
   bps_df_tree[,"photo25"], # y 25
@@ -706,6 +887,20 @@ arrows(
   length = 0, col = "#8f2d56", lwd = 2
 )
 
+abline(lm(bfs_df_tree$betaForceSpMean ~ mg_df_tree$muSpMean), col = "#8f2d56", lwd = 2, lty = 2)
+
+lowerFit <- lm(bfs_df_tree$force25 ~ mg_df_tree$trait25)
+upperFit <- lm(bfs_df_tree$force75 ~ mg_df_tree$trait75)
+
+upperLine <- coef(upperFit)[1] + coef(upperFit)[2] * x_vals
+lowerLine <- coef(lowerFit)[1] + coef(lowerFit)[2] * x_vals
+
+# 4. Shade the area between the two lines using polygon()
+# rgb(..., alpha = 0.2) makes the fill semi-transparent
+polygon(c(x_vals, rev(x_vals)), 
+        c(lowerLine, rev(upperLine)), 
+        col = rgb(0.561, 0.176, 0.337, alpha = 0.25), 
+        border = NA)
 
 text(0, 9, "i)", cex = 2)
 
@@ -798,6 +993,24 @@ arrows(
   length = 0, col = "#218380", lwd = 2
 )
 
+abline(lm(bfs_df_shrub$betaForceSpMean ~ mg_df_shrub$muSpMean), col = "#218380", lwd = 2, lty = 2)
+
+htFit <- lm(bfs_df_shrub$betaForceSpMean ~ mg_df_shrub$muSpMean)
+x_vals <- seq(0, 10, length.out = 200)
+
+lowerFit <- lm(bfs_df_shrub$force25 ~ mg_df_shrub$trait25)
+upperFit <- lm(bfs_df_shrub$force75 ~ mg_df_shrub$trait75)
+
+upperLine <- coef(upperFit)[1] + coef(upperFit)[2] * x_vals
+lowerLine <- coef(lowerFit)[1] + coef(lowerFit)[2] * x_vals
+
+# 4. Shade the area between the two lines using polygon()
+# rgb(..., alpha = 0.2) makes the fill semi-transparent
+polygon(c(x_vals, rev(x_vals)), 
+        c(lowerLine, rev(upperLine)), 
+        col = rgb(0.129, 0.514, 0.502, alpha = 0.25), 
+        border = NA)
+
 arrows(
   mg_df_tree[,"muSpMean"], # x mean
   bfs_df_tree[,"force25"], # y 25
@@ -814,6 +1027,20 @@ arrows(
   length = 0, col = "#8f2d56", lwd = 2
 )
 
+abline(lm(bfs_df_tree$betaForceSpMean ~ mg_df_tree$muSpMean), col = "#8f2d56", lwd = 2, lty = 2)
+
+lowerFit <- lm(bfs_df_tree$force25 ~ mg_df_tree$trait25)
+upperFit <- lm(bfs_df_tree$force75 ~ mg_df_tree$trait75)
+
+upperLine <- coef(upperFit)[1] + coef(upperFit)[2] * x_vals
+lowerLine <- coef(lowerFit)[1] + coef(lowerFit)[2] * x_vals
+
+# 4. Shade the area between the two lines using polygon()
+# rgb(..., alpha = 0.2) makes the fill semi-transparent
+polygon(c(x_vals, rev(x_vals)), 
+        c(lowerLine, rev(upperLine)), 
+        col = rgb(0.561, 0.176, 0.337, alpha = 0.25), 
+        border = NA)
 
 text(0.01, 9, "j)", cex = 2)
 
@@ -881,6 +1108,24 @@ arrows(
   length = 0, col = "#218380", lwd = 2
 )
 
+abline(lm(bfs_df_shrub$betaForceSpMean ~ mg_df_shrub$muSpMean), col = "#218380", lwd = 2, lty = 2)
+
+htFit <- lm(bfs_df_shrub$betaForceSpMean ~ mg_df_shrub$muSpMean)
+x_vals <- seq(0, 10, length.out = 200)
+
+lowerFit <- lm(bfs_df_shrub$force25 ~ mg_df_shrub$trait25)
+upperFit <- lm(bfs_df_shrub$force75 ~ mg_df_shrub$trait75)
+
+upperLine <- coef(upperFit)[1] + coef(upperFit)[2] * x_vals
+lowerLine <- coef(lowerFit)[1] + coef(lowerFit)[2] * x_vals
+
+# 4. Shade the area between the two lines using polygon()
+# rgb(..., alpha = 0.2) makes the fill semi-transparent
+polygon(c(x_vals, rev(x_vals)), 
+        c(lowerLine, rev(upperLine)), 
+        col = rgb(0.129, 0.514, 0.502, alpha = 0.25), 
+        border = NA)
+
 arrows(
   mg_df_tree[,"muSpMean"], # x mean
   bcs_df_tree[,"chill25"], # y 25
@@ -896,6 +1141,22 @@ arrows(
   bcs_df_tree[,"betaChillSpMean"],
   length = 0, col = "#8f2d56", lwd = 2
 )
+
+abline(lm(bfs_df_tree$betaForceSpMean ~ mg_df_tree$muSpMean), col = "#8f2d56", lwd = 2, lty = 2)
+
+lowerFit <- lm(bfs_df_tree$force25 ~ mg_df_tree$trait25)
+upperFit <- lm(bfs_df_tree$force75 ~ mg_df_tree$trait75)
+
+upperLine <- coef(upperFit)[1] + coef(upperFit)[2] * x_vals
+lowerLine <- coef(lowerFit)[1] + coef(lowerFit)[2] * x_vals
+
+# 4. Shade the area between the two lines using polygon()
+# rgb(..., alpha = 0.2) makes the fill semi-transparent
+polygon(c(x_vals, rev(x_vals)), 
+        c(lowerLine, rev(upperLine)), 
+        col = rgb(0.561, 0.176, 0.337, alpha = 0.25), 
+        border = NA)
+
 
 text(0.01, 9, "k)", cex = 2)
 
@@ -961,6 +1222,24 @@ arrows(
   length = 0, col = "#218380", lwd = 2
 )
 
+abline(lm(bfs_df_shrub$betaForceSpMean ~ mg_df_shrub$muSpMean), col = "#218380", lwd = 2, lty = 2)
+
+htFit <- lm(bfs_df_shrub$betaForceSpMean ~ mg_df_shrub$muSpMean)
+x_vals <- seq(0, 10, length.out = 200)
+
+lowerFit <- lm(bfs_df_shrub$force25 ~ mg_df_shrub$trait25)
+upperFit <- lm(bfs_df_shrub$force75 ~ mg_df_shrub$trait75)
+
+upperLine <- coef(upperFit)[1] + coef(upperFit)[2] * x_vals
+lowerLine <- coef(lowerFit)[1] + coef(lowerFit)[2] * x_vals
+
+# 4. Shade the area between the two lines using polygon()
+# rgb(..., alpha = 0.2) makes the fill semi-transparent
+polygon(c(x_vals, rev(x_vals)), 
+        c(lowerLine, rev(upperLine)), 
+        col = rgb(0.129, 0.514, 0.502, alpha = 0.25), 
+        border = NA)
+
 arrows(
   mg_df_tree[,"muSpMean"], # x mean
   bps_df_tree[,"photo25"], # y 25
@@ -977,6 +1256,20 @@ arrows(
   length = 0, col = "#8f2d56", lwd = 2
 )
 
+abline(lm(bfs_df_tree$betaForceSpMean ~ mg_df_tree$muSpMean), col = "#8f2d56", lwd = 2, lty = 2)
+
+lowerFit <- lm(bfs_df_tree$force25 ~ mg_df_tree$trait25)
+upperFit <- lm(bfs_df_tree$force75 ~ mg_df_tree$trait75)
+
+upperLine <- coef(upperFit)[1] + coef(upperFit)[2] * x_vals
+lowerLine <- coef(lowerFit)[1] + coef(lowerFit)[2] * x_vals
+
+# 4. Shade the area between the two lines using polygon()
+# rgb(..., alpha = 0.2) makes the fill semi-transparent
+polygon(c(x_vals, rev(x_vals)), 
+        c(lowerLine, rev(upperLine)), 
+        col = rgb(0.561, 0.176, 0.337, alpha = 0.25), 
+        border = NA)
 
 text(0.01, 9, "i)", cex = 2)
 ##########################################
@@ -1063,6 +1356,24 @@ arrows(
   length = 0, col = "#218380", lwd = 2
 )
 
+abline(lm(bfs_df_shrub$betaForceSpMean ~ mg_df_shrub$muSpMean), col = "#218380", lwd = 2, lty = 2)
+
+htFit <- lm(bfs_df_shrub$betaForceSpMean ~ mg_df_shrub$muSpMean)
+x_vals <- seq(0, 10, length.out = 200)
+
+lowerFit <- lm(bfs_df_shrub$force25 ~ mg_df_shrub$trait25)
+upperFit <- lm(bfs_df_shrub$force75 ~ mg_df_shrub$trait75)
+
+upperLine <- coef(upperFit)[1] + coef(upperFit)[2] * x_vals
+lowerLine <- coef(lowerFit)[1] + coef(lowerFit)[2] * x_vals
+
+# 4. Shade the area between the two lines using polygon()
+# rgb(..., alpha = 0.2) makes the fill semi-transparent
+polygon(c(x_vals, rev(x_vals)), 
+        c(lowerLine, rev(upperLine)), 
+        col = rgb(0.129, 0.514, 0.502, alpha = 0.25), 
+        border = NA)
+
 arrows(
   mg_df_tree[,"muSpMean"], # x mean
   bfs_df_tree[,"force25"], # y 25
@@ -1079,6 +1390,20 @@ arrows(
   length = 0, col = "#8f2d56", lwd = 2
 )
 
+abline(lm(bfs_df_tree$betaForceSpMean ~ mg_df_tree$muSpMean), col = "#8f2d56", lwd = 2, lty = 2)
+
+lowerFit <- lm(bfs_df_tree$force25 ~ mg_df_tree$trait25)
+upperFit <- lm(bfs_df_tree$force75 ~ mg_df_tree$trait75)
+
+upperLine <- coef(upperFit)[1] + coef(upperFit)[2] * x_vals
+lowerLine <- coef(lowerFit)[1] + coef(lowerFit)[2] * x_vals
+
+# 4. Shade the area between the two lines using polygon()
+# rgb(..., alpha = 0.2) makes the fill semi-transparent
+polygon(c(x_vals, rev(x_vals)), 
+        c(lowerLine, rev(upperLine)), 
+        col = rgb(0.561, 0.176, 0.337, alpha = 0.25), 
+        border = NA)
 
 text(0.02, 9, "d)", cex = 2)
 
@@ -1146,6 +1471,25 @@ arrows(
   length = 0, col = "#218380", lwd = 2
 )
 
+abline(lm(bfs_df_shrub$betaForceSpMean ~ mg_df_shrub$muSpMean), col = "#218380", lwd = 2, lty = 2)
+
+htFit <- lm(bfs_df_shrub$betaForceSpMean ~ mg_df_shrub$muSpMean)
+x_vals <- seq(0, 10, length.out = 200)
+
+lowerFit <- lm(bfs_df_shrub$force25 ~ mg_df_shrub$trait25)
+upperFit <- lm(bfs_df_shrub$force75 ~ mg_df_shrub$trait75)
+
+upperLine <- coef(upperFit)[1] + coef(upperFit)[2] * x_vals
+lowerLine <- coef(lowerFit)[1] + coef(lowerFit)[2] * x_vals
+
+# 4. Shade the area between the two lines using polygon()
+# rgb(..., alpha = 0.2) makes the fill semi-transparent
+polygon(c(x_vals, rev(x_vals)), 
+        c(lowerLine, rev(upperLine)), 
+        col = rgb(0.129, 0.514, 0.502, alpha = 0.25), 
+        border = NA)
+
+
 arrows(
   mg_df_tree[,"muSpMean"], # x mean
   bcs_df_tree[,"chill25"], # y 25
@@ -1161,6 +1505,20 @@ arrows(
   bcs_df_tree[,"betaChillSpMean"],
   length = 0, col = "#8f2d56", lwd = 2
 )
+abline(lm(bfs_df_tree$betaForceSpMean ~ mg_df_tree$muSpMean), col = "#8f2d56", lwd = 2, lty = 2)
+
+lowerFit <- lm(bfs_df_tree$force25 ~ mg_df_tree$trait25)
+upperFit <- lm(bfs_df_tree$force75 ~ mg_df_tree$trait75)
+
+upperLine <- coef(upperFit)[1] + coef(upperFit)[2] * x_vals
+lowerLine <- coef(lowerFit)[1] + coef(lowerFit)[2] * x_vals
+
+# 4. Shade the area between the two lines using polygon()
+# rgb(..., alpha = 0.2) makes the fill semi-transparent
+polygon(c(x_vals, rev(x_vals)), 
+        c(lowerLine, rev(upperLine)), 
+        col = rgb(0.561, 0.176, 0.337, alpha = 0.25), 
+        border = NA)
 
 
 text(0.02, 9, "e)", cex = 2)
@@ -1225,6 +1583,25 @@ arrows(
   length = 0, col = "#218380", lwd = 2
 )
 
+abline(lm(bfs_df_shrub$betaForceSpMean ~ mg_df_shrub$muSpMean), col = "#218380", lwd = 2, lty = 2)
+
+htFit <- lm(bfs_df_shrub$betaForceSpMean ~ mg_df_shrub$muSpMean)
+x_vals <- seq(0, 10, length.out = 200)
+
+lowerFit <- lm(bfs_df_shrub$force25 ~ mg_df_shrub$trait25)
+upperFit <- lm(bfs_df_shrub$force75 ~ mg_df_shrub$trait75)
+
+upperLine <- coef(upperFit)[1] + coef(upperFit)[2] * x_vals
+lowerLine <- coef(lowerFit)[1] + coef(lowerFit)[2] * x_vals
+
+# 4. Shade the area between the two lines using polygon()
+# rgb(..., alpha = 0.2) makes the fill semi-transparent
+polygon(c(x_vals, rev(x_vals)), 
+        c(lowerLine, rev(upperLine)), 
+        col = rgb(0.129, 0.514, 0.502, alpha = 0.25), 
+        border = NA)
+
+
 arrows(
   mg_df_tree[,"muSpMean"], # x mean
   bps_df_tree[,"photo25"], # y 25
@@ -1240,6 +1617,22 @@ arrows(
   bps_df_tree[,"betaPhotoSpMean"],
   length = 0, col = "#8f2d56", lwd = 2
 )
+
+abline(lm(bfs_df_tree$betaForceSpMean ~ mg_df_tree$muSpMean), col = "#8f2d56", lwd = 2, lty = 2)
+
+lowerFit <- lm(bfs_df_tree$force25 ~ mg_df_tree$trait25)
+upperFit <- lm(bfs_df_tree$force75 ~ mg_df_tree$trait75)
+
+upperLine <- coef(upperFit)[1] + coef(upperFit)[2] * x_vals
+lowerLine <- coef(lowerFit)[1] + coef(lowerFit)[2] * x_vals
+
+# 4. Shade the area between the two lines using polygon()
+# rgb(..., alpha = 0.2) makes the fill semi-transparent
+polygon(c(x_vals, rev(x_vals)), 
+        c(lowerLine, rev(upperLine)), 
+        col = rgb(0.561, 0.176, 0.337, alpha = 0.25), 
+        border = NA)
+
 
 text(0.02, 9, "f)", cex = 2)
 
@@ -1327,6 +1720,24 @@ arrows(
   length = 0, col = "#218380", lwd = 2
 )
 
+abline(lm(bfs_df_shrub$betaForceSpMean ~ mg_df_shrub$muSpMean), col = "#218380", lwd = 2, lty = 2)
+
+htFit <- lm(bfs_df_shrub$betaForceSpMean ~ mg_df_shrub$muSpMean)
+x_vals <- seq(0, 10, length.out = 200)
+
+lowerFit <- lm(bfs_df_shrub$force25 ~ mg_df_shrub$trait25)
+upperFit <- lm(bfs_df_shrub$force75 ~ mg_df_shrub$trait75)
+
+upperLine <- coef(upperFit)[1] + coef(upperFit)[2] * x_vals
+lowerLine <- coef(lowerFit)[1] + coef(lowerFit)[2] * x_vals
+
+# 4. Shade the area between the two lines using polygon()
+# rgb(..., alpha = 0.2) makes the fill semi-transparent
+polygon(c(x_vals, rev(x_vals)), 
+        c(lowerLine, rev(upperLine)), 
+        col = rgb(0.129, 0.514, 0.502, alpha = 0.25), 
+        border = NA)
+
 arrows(
   mg_df_tree[,"muSpMean"], # x mean
   bfs_df_tree[,"force25"], # y 25
@@ -1342,6 +1753,21 @@ arrows(
   bfs_df_tree[,"betaForceSpMean"],
   length = 0, col = "#8f2d56", lwd = 2
 )
+
+abline(lm(bfs_df_tree$betaForceSpMean ~ mg_df_tree$muSpMean), col = "#8f2d56", lwd = 2, lty = 2)
+
+lowerFit <- lm(bfs_df_tree$force25 ~ mg_df_tree$trait25)
+upperFit <- lm(bfs_df_tree$force75 ~ mg_df_tree$trait75)
+
+upperLine <- coef(upperFit)[1] + coef(upperFit)[2] * x_vals
+lowerLine <- coef(lowerFit)[1] + coef(lowerFit)[2] * x_vals
+
+# 4. Shade the area between the two lines using polygon()
+# rgb(..., alpha = 0.2) makes the fill semi-transparent
+polygon(c(x_vals, rev(x_vals)), 
+        c(lowerLine, rev(upperLine)), 
+        col = rgb(0.561, 0.176, 0.337, alpha = 0.25), 
+        border = NA)
 
 text(2, 9, "m)", cex = 2)
 
@@ -1409,6 +1835,24 @@ arrows(
   length = 0, col = "#218380", lwd = 2
 )
 
+abline(lm(bfs_df_shrub$betaForceSpMean ~ mg_df_shrub$muSpMean), col = "#218380", lwd = 2, lty = 2)
+
+htFit <- lm(bfs_df_shrub$betaForceSpMean ~ mg_df_shrub$muSpMean)
+x_vals <- seq(0, 10, length.out = 200)
+
+lowerFit <- lm(bfs_df_shrub$force25 ~ mg_df_shrub$trait25)
+upperFit <- lm(bfs_df_shrub$force75 ~ mg_df_shrub$trait75)
+
+upperLine <- coef(upperFit)[1] + coef(upperFit)[2] * x_vals
+lowerLine <- coef(lowerFit)[1] + coef(lowerFit)[2] * x_vals
+
+# 4. Shade the area between the two lines using polygon()
+# rgb(..., alpha = 0.2) makes the fill semi-transparent
+polygon(c(x_vals, rev(x_vals)), 
+        c(lowerLine, rev(upperLine)), 
+        col = rgb(0.129, 0.514, 0.502, alpha = 0.25), 
+        border = NA)
+
 arrows(
   mg_df_tree[,"muSpMean"], # x mean
   bcs_df_tree[,"chill25"], # y 25
@@ -1424,6 +1868,21 @@ arrows(
   bcs_df_tree[,"betaChillSpMean"],
   length = 0, col = "#8f2d56", lwd = 2
 )
+
+abline(lm(bfs_df_tree$betaForceSpMean ~ mg_df_tree$muSpMean), col = "#8f2d56", lwd = 2, lty = 2)
+
+lowerFit <- lm(bfs_df_tree$force25 ~ mg_df_tree$trait25)
+upperFit <- lm(bfs_df_tree$force75 ~ mg_df_tree$trait75)
+
+upperLine <- coef(upperFit)[1] + coef(upperFit)[2] * x_vals
+lowerLine <- coef(lowerFit)[1] + coef(lowerFit)[2] * x_vals
+
+# 4. Shade the area between the two lines using polygon()
+# rgb(..., alpha = 0.2) makes the fill semi-transparent
+polygon(c(x_vals, rev(x_vals)), 
+        c(lowerLine, rev(upperLine)), 
+        col = rgb(0.561, 0.176, 0.337, alpha = 0.25), 
+        border = NA)
 
 text(2, 9, "n)", cex = 2)
 
@@ -1489,6 +1948,25 @@ arrows(
   length = 0, col = "#218380", lwd = 2
 )
 
+abline(lm(bfs_df_shrub$betaForceSpMean ~ mg_df_shrub$muSpMean), col = "#218380", lwd = 2, lty = 2)
+
+htFit <- lm(bfs_df_shrub$betaForceSpMean ~ mg_df_shrub$muSpMean)
+x_vals <- seq(0, 10, length.out = 200)
+
+lowerFit <- lm(bfs_df_shrub$force25 ~ mg_df_shrub$trait25)
+upperFit <- lm(bfs_df_shrub$force75 ~ mg_df_shrub$trait75)
+
+upperLine <- coef(upperFit)[1] + coef(upperFit)[2] * x_vals
+lowerLine <- coef(lowerFit)[1] + coef(lowerFit)[2] * x_vals
+
+# 4. Shade the area between the two lines using polygon()
+# rgb(..., alpha = 0.2) makes the fill semi-transparent
+polygon(c(x_vals, rev(x_vals)), 
+        c(lowerLine, rev(upperLine)), 
+        col = rgb(0.129, 0.514, 0.502, alpha = 0.25), 
+        border = NA)
+
+
 arrows(
   mg_df_tree[,"muSpMean"], # x mean
   bps_df_tree[,"photo25"], # y 25
@@ -1504,6 +1982,21 @@ arrows(
   bps_df_tree[,"betaPhotoSpMean"],
   length = 0, col = "#8f2d56", lwd = 2
 )
+
+abline(lm(bfs_df_tree$betaForceSpMean ~ mg_df_tree$muSpMean), col = "#8f2d56", lwd = 2, lty = 2)
+
+lowerFit <- lm(bfs_df_tree$force25 ~ mg_df_tree$trait25)
+upperFit <- lm(bfs_df_tree$force75 ~ mg_df_tree$trait75)
+
+upperLine <- coef(upperFit)[1] + coef(upperFit)[2] * x_vals
+lowerLine <- coef(lowerFit)[1] + coef(lowerFit)[2] * x_vals
+
+# 4. Shade the area between the two lines using polygon()
+# rgb(..., alpha = 0.2) makes the fill semi-transparent
+polygon(c(x_vals, rev(x_vals)), 
+        c(lowerLine, rev(upperLine)), 
+        col = rgb(0.561, 0.176, 0.337, alpha = 0.25), 
+        border = NA)
 
 text(2,9, "o)", cex = 2)
 # my.label <- paste("o", ".", sep="")
