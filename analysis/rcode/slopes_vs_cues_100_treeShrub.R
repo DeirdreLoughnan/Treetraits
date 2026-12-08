@@ -223,209 +223,213 @@ col3.sp <-c( rgb(124 / 252, 166 / 255, 0 / 255, alpha = 0.05))
 col4.sp <- c( rgb(34 / 255, 166 / 255, 167 / 255, alpha = 0.05))
 col5.sp <- c( rgb(141 / 255, 34 / 255, 171 / 255, alpha = 0.05))
 
-pdf("analysis/figures/cuetraitLat_treeShrub.pdf", height = 20, width = 15)
-par(mar = c(5, 5, 4, 2), mfrow = c(5,3), mgp = c(3.5,1,0))
-plot( x= mg_df$muSpMean, y = bfs_df$betaForceSpMean, 
-      type="n", xlim = c(min(mg_df$trait25), max(mg_df$trait75)), 
-      ylim = c(min(bfs_df$force25), 10), 
-      ylab = "Species-level forcing slope", xlab = "Height (m)", cex.lab = 2.25, cex.axis = 2) # blank plot with x range 
-# 3 columns, mean, quantile
-# min and max defined by quantiles
-mtext(side = 3, text = "Forcing", adj = 0, cex = 2)
-# for(j in 1:length(apoly[,1])){
-#   abline(a = apoly[j,], b = bpolly[j,], col= "#E0E0E0")
-# }
-# # for(j in 1:length(muForceSp[,1])){
-# #   abline(a = muForceSp[j,], b = betaTraitxForceMean, col=alpha("#73d2de", 0.085))
+pdf("analysis/figures/cuetraitLat_treeShrub.pdf", height = 10, width = 15)
+layout(matrix(c(1, 1, 2, 2, 3, 3,
+               0, 4, 4, 5, 5, 0),
+             nrow = 2, byrow = TRUE))
+
+par(mar = c(5, 6, 4, 2), mgp = c(3.5, 1, 0))
+# plot( x= mg_df$muSpMean, y = bfs_df$betaForceSpMean, 
+#       type="n", xlim = c(min(mg_df$trait25), max(mg_df$trait75)), 
+#       ylim = c(min(bfs_df$force25), 10), 
+#       ylab = "Species-level forcing slope", xlab = "Height (m)", cex.lab = 2.25, cex.axis = 2) # blank plot with x range 
+# # 3 columns, mean, quantile
+# # min and max defined by quantiles
+# mtext(side = 3, text = "Forcing", adj = 0, cex = 2)
+# # for(j in 1:length(apoly[,1])){
+# #   abline(a = apoly[j,], b = bpolly[j,], col= "#E0E0E0")
 # # }
-# abline(a=muForceSpMean, b=betaTraitxForceMean, col = "black")
-
-arrows(
-  mg_df_shrub[,"muSpMean"], # x mean
-  bfs_df_shrub[,"force25"], # y 25
-  mg_df_shrub[,"muSpMean"],
-  bfs_df_shrub[,"force75"],
-  length = 0, col= "#218380", lwd = 2
-)
-
-arrows(
-  mg_df_shrub[,"trait25"], # x mean
-  bfs_df_shrub[,"betaForceSpMean"], # y 25
-  mg_df_shrub[,"trait75"], # x mean
-  bfs_df_shrub[,"betaForceSpMean"],
-  length = 0, col = "#218380", lwd = 2
-)
-
-abline(lm(bfs_df_shrub$betaForceSpMean ~ mg_df_shrub$muSpMean), col = "#218380", lwd = 2, lty = 2)
-
-htFit <- lm(bfs_df_shrub$betaForceSpMean ~ mg_df_shrub$muSpMean)
-x_vals <- seq(0, 10, length.out = 200)
-
-lowerFit <- lm(bfs_df_shrub$force25 ~ mg_df_shrub$trait25)
-upperFit <- lm(bfs_df_shrub$force75 ~ mg_df_shrub$trait75)
-
-upperLine <- coef(upperFit)[1] + coef(upperFit)[2] * x_vals
-lowerLine <- coef(lowerFit)[1] + coef(lowerFit)[2] * x_vals
-
-# 4. Shade the area between the two lines using polygon()
-# rgb(..., alpha = 0.2) makes the fill semi-transparent
-polygon(c(x_vals, rev(x_vals)), 
-        c(lowerLine, rev(upperLine)), 
-        col = rgb(0.129, 0.514, 0.502, alpha = 0.25), 
-        border = NA)
-
-arrows(
-  mg_df_tree[,"muSpMean"], # x mean
-  bfs_df_tree[,"force25"], # y 25
-  mg_df_tree[,"muSpMean"],
-  bfs_df_tree[,"force75"],
-  length = 0, col= "#8f2d56", lwd = 2
-)
-
-arrows(
-  mg_df_tree[,"trait25"], # x mean
-  bfs_df_tree[,"betaForceSpMean"], # y 25
-  mg_df_tree[,"trait75"], # x mean
-  bfs_df_tree[,"betaForceSpMean"],
-  length = 0, col ="#8f2d56", lwd = 2
-)
-
-abline(lm(bfs_df_tree$betaForceSpMean ~ mg_df_tree$muSpMean), col = "#8f2d56", lwd = 2, lty = 2)
-
-lowerFit <- lm(bfs_df_tree$force25 ~ mg_df_tree$trait25)
-upperFit <- lm(bfs_df_tree$force75 ~ mg_df_tree$trait75)
-
-upperLine <- coef(upperFit)[1] + coef(upperFit)[2] * x_vals
-lowerLine <- coef(lowerFit)[1] + coef(lowerFit)[2] * x_vals
-
-# 4. Shade the area between the two lines using polygon()
-# rgb(..., alpha = 0.2) makes the fill semi-transparent
-polygon(c(x_vals, rev(x_vals)), 
-        c(lowerLine, rev(upperLine)), 
-        col = rgb(0.561, 0.176, 0.337, alpha = 0.25), 
-        border = NA)
-
-
-text(0.3, 9, "a)", cex = 2)
-
-# my.label <- paste("a", ".", sep="")
-# put.fig.letter(label=my.label, location= "topleft", font=2)
-#dev.off()
-#------------------------------------------------------------------------------#
-betaChillSp <- data.frame(ModelFit$betaChillSp)
-betaChillSpMean <- colMeans(betaChillSp)
-bc_quan <- apply(betaChillSp, 2, quantile2575)
-
-bcs <- rbind(betaChillSpMean, bc_quan)
-bcs_t <- t(bcs)
-bcs_df <- data.frame(bcs_t)
-colnames(bcs_df)[colnames(bcs_df) == "X25."] <- "chill25"
-colnames(bcs_df)[colnames(bcs_df) == "X75."] <- "chill75"
-bcs_df$species <- specieslist
-
-muChillSp <- data.frame(ModelFit$muChillSp)
-muChillSpMean <- colMeans(muChillSp)
-a5 <- quantile(muChillSp$ModelFit.muChillSp, prob = c(0.25))
-a95 <- quantile(muChillSp$ModelFit.muChillSp, prob = c(0.75))
-apoly <- subset(muChillSp, ModelFit.muChillSp > a5 & ModelFit.muChillSp < a95)
-
-betaTraitxChill<- data.frame(ModelFit$betaTraitxChill)
-b5 <- quantile(betaTraitxChill$ModelFit.betaTraitxChill, prob = c(0.25))
-b95 <- quantile(betaTraitxChill$ModelFit.betaTraitxChill, prob = c(0.75))
-bpolly <- subset(betaTraitxChill, ModelFit.betaTraitxChill > b5 & ModelFit.betaTraitxChill < b95)
-betaTraitxChillMean <- colMeans(betaTraitxChill)
-
-mg_df_shrub <- mg_df[mg_df$species %in% shrubs, ]
-mg_df_tree <- mg_df[mg_df$species %in% trees, ]
-
-bcs_df_shrub <- bcs_df[bcs_df$species %in% shrubs, ]
-bcs_df_tree <- bcs_df[bcs_df$species %in% trees, ]
-
-#pdf(paste("figures/chill", files[i], ".pdf", sep = ""))
-#pdf(paste("figures/chill", "lnc", ".pdf", sep = ""), height = 5, width = 5)
-#pdf("figures/cuetraitHundob.pdf", height = 4, width = 5)
-#par(mar = c(5, 5, 2, 2), mfrow = c(1,1))
-plot( x= mg_df$muSpMean, y = bcs_df$betaChillSpMean, type="n", xlim = c(min(mg_df$trait25), max(mg_df$trait75)), 
-      ylim = c(min(bcs_df$chill25), 10), 
-      ylab = "Species-level chilling slope", xlab = "Height (m)", cex.lab = 2.25, cex.axis = 2) # blank plot with x range 
-# 3 columns, mean, quantile
-# min and max defined by quantiles
-mtext(side = 3, text = "Chilling", adj = 0, cex = 2)
-# for(j in 1:length(apoly[,1])){
-#   abline(a = apoly[j,], b = bpolly[j,], col= "#E0E0E0")
-# }
-# # for(j in 1:length(muChillSp[,1])){
-# #   abline(a = muChillSp[j,], b = betaTraitxChillMean, col=alpha("#73d2de", 0.085))
+# # # for(j in 1:length(muForceSp[,1])){
+# # #   abline(a = muForceSp[j,], b = betaTraitxForceMean, col=alpha("#73d2de", 0.085))
+# # # }
+# # abline(a=muForceSpMean, b=betaTraitxForceMean, col = "black")
+# 
+# arrows(
+#   mg_df_shrub[,"muSpMean"], # x mean
+#   bfs_df_shrub[,"force25"], # y 25
+#   mg_df_shrub[,"muSpMean"],
+#   bfs_df_shrub[,"force75"],
+#   length = 0, col= "#218380", lwd = 2
+# )
+# 
+# arrows(
+#   mg_df_shrub[,"trait25"], # x mean
+#   bfs_df_shrub[,"betaForceSpMean"], # y 25
+#   mg_df_shrub[,"trait75"], # x mean
+#   bfs_df_shrub[,"betaForceSpMean"],
+#   length = 0, col = "#218380", lwd = 2
+# )
+# 
+# # abline(lm(bfs_df_shrub$betaForceSpMean ~ mg_df_shrub$muSpMean), col = "#218380", lwd = 2, lty = 2)
+# # 
+# # htFit <- lm(bfs_df_shrub$betaForceSpMean ~ mg_df_shrub$muSpMean)
+# # x_vals <- seq(0, 10, length.out = 200)
+# # 
+# # lowerFit <- lm(bfs_df_shrub$force25 ~ mg_df_shrub$trait25)
+# # upperFit <- lm(bfs_df_shrub$force75 ~ mg_df_shrub$trait75)
+# # 
+# # upperLine <- coef(upperFit)[1] + coef(upperFit)[2] * x_vals
+# # lowerLine <- coef(lowerFit)[1] + coef(lowerFit)[2] * x_vals
+# # 
+# # # 4. Shade the area between the two lines using polygon()
+# # # rgb(..., alpha = 0.2) makes the fill semi-transparent
+# # polygon(c(x_vals, rev(x_vals)), 
+# #         c(lowerLine, rev(upperLine)), 
+# #         col = rgb(0.129, 0.514, 0.502, alpha = 0.25), 
+# #         border = NA)
+# 
+# arrows(
+#   mg_df_tree[,"muSpMean"], # x mean
+#   bfs_df_tree[,"force25"], # y 25
+#   mg_df_tree[,"muSpMean"],
+#   bfs_df_tree[,"force75"],
+#   length = 0, col= "#8f2d56", lwd = 2
+# )
+# 
+# arrows(
+#   mg_df_tree[,"trait25"], # x mean
+#   bfs_df_tree[,"betaForceSpMean"], # y 25
+#   mg_df_tree[,"trait75"], # x mean
+#   bfs_df_tree[,"betaForceSpMean"],
+#   length = 0, col ="#8f2d56", lwd = 2
+# )
+# 
+# # abline(lm(bfs_df_tree$betaForceSpMean ~ mg_df_tree$muSpMean), col = "#8f2d56", lwd = 2, lty = 2)
+# # 
+# # lowerFit <- lm(bfs_df_tree$force25 ~ mg_df_tree$trait25)
+# # upperFit <- lm(bfs_df_tree$force75 ~ mg_df_tree$trait75)
+# # 
+# # upperLine <- coef(upperFit)[1] + coef(upperFit)[2] * x_vals
+# # lowerLine <- coef(lowerFit)[1] + coef(lowerFit)[2] * x_vals
+# # 
+# # # 4. Shade the area between the two lines using polygon()
+# # # rgb(..., alpha = 0.2) makes the fill semi-transparent
+# # polygon(c(x_vals, rev(x_vals)), 
+# #         c(lowerLine, rev(upperLine)), 
+# #         col = rgb(0.561, 0.176, 0.337, alpha = 0.25), 
+# #         border = NA)
+# 
+# 
+# text(0.3, 9, "a)", cex = 2)
+# 
+# # my.label <- paste("a", ".", sep="")
+# # put.fig.letter(label=my.label, location= "topleft", font=2)
+# #dev.off()
+# #------------------------------------------------------------------------------#
+# betaChillSp <- data.frame(ModelFit$betaChillSp)
+# betaChillSpMean <- colMeans(betaChillSp)
+# bc_quan <- apply(betaChillSp, 2, quantile2575)
+# 
+# bcs <- rbind(betaChillSpMean, bc_quan)
+# bcs_t <- t(bcs)
+# bcs_df <- data.frame(bcs_t)
+# colnames(bcs_df)[colnames(bcs_df) == "X25."] <- "chill25"
+# colnames(bcs_df)[colnames(bcs_df) == "X75."] <- "chill75"
+# bcs_df$species <- specieslist
+# 
+# muChillSp <- data.frame(ModelFit$muChillSp)
+# muChillSpMean <- colMeans(muChillSp)
+# a5 <- quantile(muChillSp$ModelFit.muChillSp, prob = c(0.25))
+# a95 <- quantile(muChillSp$ModelFit.muChillSp, prob = c(0.75))
+# apoly <- subset(muChillSp, ModelFit.muChillSp > a5 & ModelFit.muChillSp < a95)
+# 
+# betaTraitxChill<- data.frame(ModelFit$betaTraitxChill)
+# b5 <- quantile(betaTraitxChill$ModelFit.betaTraitxChill, prob = c(0.25))
+# b95 <- quantile(betaTraitxChill$ModelFit.betaTraitxChill, prob = c(0.75))
+# bpolly <- subset(betaTraitxChill, ModelFit.betaTraitxChill > b5 & ModelFit.betaTraitxChill < b95)
+# betaTraitxChillMean <- colMeans(betaTraitxChill)
+# 
+# mg_df_shrub <- mg_df[mg_df$species %in% shrubs, ]
+# mg_df_tree <- mg_df[mg_df$species %in% trees, ]
+# 
+# bcs_df_shrub <- bcs_df[bcs_df$species %in% shrubs, ]
+# bcs_df_tree <- bcs_df[bcs_df$species %in% trees, ]
+# 
+# #pdf(paste("figures/chill", files[i], ".pdf", sep = ""))
+# #pdf(paste("figures/chill", "lnc", ".pdf", sep = ""), height = 5, width = 5)
+# #pdf("figures/cuetraitHundob.pdf", height = 4, width = 5)
+# #par(mar = c(5, 5, 2, 2), mfrow = c(1,1))
+# plot( x= mg_df$muSpMean, y = bcs_df$betaChillSpMean, type="n", xlim = c(min(mg_df$trait25), max(mg_df$trait75)), 
+#       ylim = c(min(bcs_df$chill25), 10), 
+#       ylab = "Species-level chilling slope", xlab = "Height (m)", cex.lab = 2.25, cex.axis = 2) # blank plot with x range 
+# # 3 columns, mean, quantile
+# # min and max defined by quantiles
+# mtext(side = 3, text = "Chilling", adj = 0, cex = 2)
+# # for(j in 1:length(apoly[,1])){
+# #   abline(a = apoly[j,], b = bpolly[j,], col= "#E0E0E0")
 # # }
-# abline(a=muChillSpMean, b=betaTraitxChillMean, col = "black")
-
-arrows(
-  mg_df_shrub[,"muSpMean"], # x mean
-  bcs_df_shrub[,"chill25"], # y 25
-  mg_df_shrub[,"muSpMean"],
-  bcs_df_shrub[,"chill75"],
-  length = 0, col= "#218380", lwd = 2
-)
-
-arrows(
-  mg_df_shrub[,"trait25"], # x mean
-  bcs_df_shrub[,"betaChillSpMean"], # y 25
-  mg_df_shrub[,"trait75"], # x mean
-  bcs_df_shrub[,"betaChillSpMean"],
-  length = 0, col = "#218380", lwd = 2
-)
-
-abline(lm(bfs_df_shrub$betaForceSpMean ~ mg_df_shrub$muSpMean), col = "#218380", lwd = 2, lty = 2)
-
-htFit <- lm(bfs_df_shrub$betaForceSpMean ~ mg_df_shrub$muSpMean)
-x_vals <- seq(0, 10, length.out = 200)
-
-lowerFit <- lm(bfs_df_shrub$force25 ~ mg_df_shrub$trait25)
-upperFit <- lm(bfs_df_shrub$force75 ~ mg_df_shrub$trait75)
-
-upperLine <- coef(upperFit)[1] + coef(upperFit)[2] * x_vals
-lowerLine <- coef(lowerFit)[1] + coef(lowerFit)[2] * x_vals
-
-# 4. Shade the area between the two lines using polygon()
-# rgb(..., alpha = 0.2) makes the fill semi-transparent
-polygon(c(x_vals, rev(x_vals)), 
-        c(lowerLine, rev(upperLine)), 
-        col = rgb(0.129, 0.514, 0.502, alpha = 0.25), 
-        border = NA)
-
-
-arrows(
-  mg_df_tree[,"muSpMean"], # x mean
-  bcs_df_tree[,"chill25"], # y 25
-  mg_df_tree[,"muSpMean"],
-  bcs_df_tree[,"chill75"],
-  length = 0, col= "#8f2d56", lwd = 2
-)
-
-arrows(
-  mg_df_tree[,"trait25"], # x mean
-  bcs_df_tree[,"betaChillSpMean"], # y 25
-  mg_df_tree[,"trait75"], # x mean
-  bcs_df_tree[,"betaChillSpMean"],
-  length = 0, col = "#8f2d56", lwd = 2
-)
-
-abline(lm(bfs_df_tree$betaForceSpMean ~ mg_df_tree$muSpMean), col = "#8f2d56", lwd = 2, lty = 2)
-
-lowerFit <- lm(bfs_df_tree$force25 ~ mg_df_tree$trait25)
-upperFit <- lm(bfs_df_tree$force75 ~ mg_df_tree$trait75)
-
-upperLine <- coef(upperFit)[1] + coef(upperFit)[2] * x_vals
-lowerLine <- coef(lowerFit)[1] + coef(lowerFit)[2] * x_vals
-
-# 4. Shade the area between the two lines using polygon()
-# rgb(..., alpha = 0.2) makes the fill semi-transparent
-polygon(c(x_vals, rev(x_vals)), 
-        c(lowerLine, rev(upperLine)), 
-        col = rgb(0.561, 0.176, 0.337, alpha = 0.25), 
-        border = NA)
-
-text(0.3, 9, "b)", cex = 2)
+# # # for(j in 1:length(muChillSp[,1])){
+# # #   abline(a = muChillSp[j,], b = betaTraitxChillMean, col=alpha("#73d2de", 0.085))
+# # # }
+# # abline(a=muChillSpMean, b=betaTraitxChillMean, col = "black")
+# 
+# arrows(
+#   mg_df_shrub[,"muSpMean"], # x mean
+#   bcs_df_shrub[,"chill25"], # y 25
+#   mg_df_shrub[,"muSpMean"],
+#   bcs_df_shrub[,"chill75"],
+#   length = 0, col= "#218380", lwd = 2
+# )
+# 
+# arrows(
+#   mg_df_shrub[,"trait25"], # x mean
+#   bcs_df_shrub[,"betaChillSpMean"], # y 25
+#   mg_df_shrub[,"trait75"], # x mean
+#   bcs_df_shrub[,"betaChillSpMean"],
+#   length = 0, col = "#218380", lwd = 2
+# )
+# 
+# # abline(lm(bcs_df_shrub$betaChillSpMean ~ mg_df_shrub$muSpMean), col = "#218380", lwd = 2, lty = 2)
+# # 
+# # htFit <- lm(bcs_df_shrub$betaChillSpMean ~ mg_df_shrub$muSpMean)
+# # x_vals <- seq(0, 10, length.out = 200)
+# # 
+# # lowerFit <- lm(bcs_df_shrub$chill25 ~ mg_df_shrub$trait25)
+# # upperFit <- lm(bcs_df_shrub$chill75 ~ mg_df_shrub$trait75)
+# # 
+# # upperLine <- coef(upperFit)[1] + coef(upperFit)[2] * x_vals
+# # lowerLine <- coef(lowerFit)[1] + coef(lowerFit)[2] * x_vals
+# # 
+# # # 4. Shade the area between the two lines using polygon()
+# # # rgb(..., alpha = 0.2) makes the fill semi-transparent
+# # polygon(c(x_vals, rev(x_vals)), 
+# #         c(lowerLine, rev(upperLine)), 
+# #         col = rgb(0.129, 0.514, 0.502, alpha = 0.25), 
+# #         border = NA)
+# # 
+# 
+# arrows(
+#   mg_df_tree[,"muSpMean"], # x mean
+#   bcs_df_tree[,"chill25"], # y 25
+#   mg_df_tree[,"muSpMean"],
+#   bcs_df_tree[,"chill75"],
+#   length = 0, col= "#8f2d56", lwd = 2
+# )
+# 
+# arrows(
+#   mg_df_tree[,"trait25"], # x mean
+#   bcs_df_tree[,"betaChillSpMean"], # y 25
+#   mg_df_tree[,"trait75"], # x mean
+#   bcs_df_tree[,"betaChillSpMean"],
+#   length = 0, col = "#8f2d56", lwd = 2
+# )
+# 
+# # abline(lm(bcs_df_tree$betaChillSpMean ~ mg_df_tree$muSpMean), col = "#8f2d56", lwd = 2, lty = 2)
+# # 
+# # lowerFit <- lm(bcs_df_tree$chill25 ~ mg_df_tree$trait25)
+# # upperFit <- lm(bcs_df_tree$chill75 ~ mg_df_tree$trait75)
+# # 
+# # upperLine <- coef(upperFit)[1] + coef(upperFit)[2] * x_vals
+# # lowerLine <- coef(lowerFit)[1] + coef(lowerFit)[2] * x_vals
+# # 
+# # # 4. Shade the area between the two lines using polygon()
+# # # rgb(..., alpha = 0.2) makes the fill semi-transparent
+# # polygon(c(x_vals, rev(x_vals)), 
+# #         c(lowerLine, rev(upperLine)), 
+# #         col = rgb(0.561, 0.176, 0.337, alpha = 0.25), 
+# #         border = NA)
+# 
+# text(0.3, 9, "b)", cex = 2)
 
 #dev.off()
 #------------------------------------------------------------------------------#
@@ -465,16 +469,16 @@ plot( x= mg_df$muSpMean, y = bps_df$betaPhotoSpMean, type="n",
       ylab = "Specieslevel photoperiod slope", xlab = "Height (m)", 
       cex.lab = 2.25, cex.axis = 2) 
 
-text(0.3, 9, "c)", cex = 2)
+text(0.6, 9, "a)", cex = 3)
 
-mtext(side = 3, text = "Photoperiod", adj = 0, cex = 2)
-for(j in 1:length(apoly[,1])){
-  abline(a = apoly[j,], b = bpolly[j,], col= "#E0E0E0")
-}
+# mtext(side = 3, text = "Photoperiod", adj = 0, cex = 2)
+# for(j in 1:length(apoly[,1])){
+#   abline(a = apoly[j,], b = bpolly[j,], col= "#E0E0E0")
+# }
 # for(j in 1:length(muPhotoSp[,1])){
 #   abline(a = muPhotoSp[j,], b = betaTraitxPhotoMean, col=alpha("#73d2de", 0.085))
 # }
-abline(a=muPhotoSpMean, b=betaTraitxPhotoMean, col = "black")
+# abline(a=muPhotoSpMean, b=betaTraitxPhotoMean, col = "black")
 
 arrows(
   mg_df_shrub[,"muSpMean"], # x mean
@@ -492,13 +496,13 @@ arrows(
   length = 0, col = "#218380", lwd = 2
 )
 
-abline(lm(bfs_df_shrub$betaForceSpMean ~ mg_df_shrub$muSpMean), col = "#218380", lwd = 2, lty = 2)
+abline(lm(bps_df_shrub$betaPhotoSpMean ~ mg_df_shrub$muSpMean), col = "#218380", lwd = 2, lty = 2)
 
-htFit <- lm(bfs_df_shrub$betaForceSpMean ~ mg_df_shrub$muSpMean)
-x_vals <- seq(0, 10, length.out = 200)
+htFit <- lm(bps_df_shrub$betaPhotoSpMean ~ mg_df_shrub$muSpMean)
+x_vals <- seq(0, max(mg_df$trait75), length.out = 200)
 
-lowerFit <- lm(bfs_df_shrub$force25 ~ mg_df_shrub$trait25)
-upperFit <- lm(bfs_df_shrub$force75 ~ mg_df_shrub$trait75)
+lowerFit <- lm(bps_df_shrub$photo25 ~ mg_df_shrub$trait25)
+upperFit <- lm(bps_df_shrub$photo75 ~ mg_df_shrub$trait75)
 
 upperLine <- coef(upperFit)[1] + coef(upperFit)[2] * x_vals
 lowerLine <- coef(lowerFit)[1] + coef(lowerFit)[2] * x_vals
@@ -526,10 +530,10 @@ arrows(
   length = 0, col = "#8f2d56", lwd = 2
 )
 
-abline(lm(bfs_df_tree$betaForceSpMean ~ mg_df_tree$muSpMean), col = "#8f2d56", lwd = 2, lty = 2)
+abline(lm(bps_df_tree$betaPhotoSpMean ~ mg_df_tree$muSpMean), col = "#8f2d56", lwd = 2, lty = 2)
 
-lowerFit <- lm(bfs_df_tree$force25 ~ mg_df_tree$trait25)
-upperFit <- lm(bfs_df_tree$force75 ~ mg_df_tree$trait75)
+lowerFit <- lm(bps_df_tree$photo25 ~ mg_df_tree$trait25)
+upperFit <- lm(bps_df_tree$photo75 ~ mg_df_tree$trait75)
 
 upperLine <- coef(upperFit)[1] + coef(upperFit)[2] * x_vals
 lowerLine <- coef(lowerFit)[1] + coef(lowerFit)[2] * x_vals
@@ -596,202 +600,202 @@ bfs_df_tree <- bfs_df[bfs_df$species %in% trees, ]
 
 #pdf("figures/cuetraitHundog.pdf", height = 4, width = 5)
 #par(mar = c(5, 5, 2, 2), mfrow = c(1,1))
-plot( x= mg_df$muSpMean, y = bfs_df$betaForceSpMean, type="n", xlim = c(min(mg_df$trait25), max(mg_df$trait75)), 
-      ylim = c(min(bfs_df$force25), 10), ylab = "Species-level forcing slope", 
-      xlab = "Diameter at breast height (cm)",  cex.lab = 2.25, cex.axis = 2) # blank plot with x range 
-# 3 columns, mean, quantile
-# min and max defined by quantiles
-#mtext(side = 3, text = "Forcing", adj = 0, cex = 1.5)
-# for(j in 1:length(apoly[,1])){
-#   abline(a = apoly[j,], b = bpolly[j,], col= "#E0E0E0")
-# }
-# # for(j in 1:length(muForceSp[,1])){
-# #   abline(a = muForceSp[j,], b = betaTraitxForceMean, col=alpha("#73d2de", 0.085))
+# plot( x= mg_df$muSpMean, y = bfs_df$betaForceSpMean, type="n", xlim = c(min(mg_df$trait25), max(mg_df$trait75)), 
+#       ylim = c(min(bfs_df$force25), 10), ylab = "Species-level forcing slope", 
+#       xlab = "Diameter at breast height (cm)",  cex.lab = 2.25, cex.axis = 2) # blank plot with x range 
+# # 3 columns, mean, quantile
+# # min and max defined by quantiles
+# #mtext(side = 3, text = "Forcing", adj = 0, cex = 1.5)
+# # for(j in 1:length(apoly[,1])){
+# #   abline(a = apoly[j,], b = bpolly[j,], col= "#E0E0E0")
 # # }
-# abline(a=muForceSpMean, b=betaTraitxForceMean, col = "black")
-
-
-arrows(
-  mg_df_shrub[,"muSpMean"], # x mean
-  bfs_df_shrub[,"force25"], # y 25
-  mg_df_shrub[,"muSpMean"],
-  bfs_df_shrub[,"force75"],
-  length = 0, col= "#218380", lwd = 2
-)
-
-arrows(
-  mg_df_shrub[,"trait25"], # x mean
-  bfs_df_shrub[,"betaForceSpMean"], # y 25
-  mg_df_shrub[,"trait75"], # x mean
-  bfs_df_shrub[,"betaForceSpMean"],
-  length = 0, col = "#218380", lwd = 2
-)
-
-abline(lm(bfs_df_shrub$betaForceSpMean ~ mg_df_shrub$muSpMean), col = "#218380", lwd = 2, lty = 2)
-
-htFit <- lm(bfs_df_shrub$betaForceSpMean ~ mg_df_shrub$muSpMean)
-x_vals <- seq(0, 10, length.out = 200)
-
-lowerFit <- lm(bfs_df_shrub$force25 ~ mg_df_shrub$trait25)
-upperFit <- lm(bfs_df_shrub$force75 ~ mg_df_shrub$trait75)
-
-upperLine <- coef(upperFit)[1] + coef(upperFit)[2] * x_vals
-lowerLine <- coef(lowerFit)[1] + coef(lowerFit)[2] * x_vals
-
-# 4. Shade the area between the two lines using polygon()
-# rgb(..., alpha = 0.2) makes the fill semi-transparent
-polygon(c(x_vals, rev(x_vals)), 
-        c(lowerLine, rev(upperLine)), 
-        col = rgb(0.129, 0.514, 0.502, alpha = 0.25), 
-        border = NA)
-
-arrows(
-  mg_df_tree[,"muSpMean"], # x mean
-  bfs_df_tree[,"force25"], # y 25
-  mg_df_tree[,"muSpMean"],
-  bfs_df_tree[,"force75"],
-  length = 0, col= "#8f2d56", lwd = 2
-)
-
-arrows(
-  mg_df_tree[,"trait25"], # x mean
-  bfs_df_tree[,"betaForceSpMean"], # y 25
-  mg_df_tree[,"trait75"], # x mean
-  bfs_df_tree[,"betaForceSpMean"],
-  length = 0, col = "#8f2d56", lwd = 2
-)
-
-abline(lm(bfs_df_tree$betaForceSpMean ~ mg_df_tree$muSpMean), col = "#8f2d56", lwd = 2, lty = 2)
-
-lowerFit <- lm(bfs_df_tree$force25 ~ mg_df_tree$trait25)
-upperFit <- lm(bfs_df_tree$force75 ~ mg_df_tree$trait75)
-
-upperLine <- coef(upperFit)[1] + coef(upperFit)[2] * x_vals
-lowerLine <- coef(lowerFit)[1] + coef(lowerFit)[2] * x_vals
-
-# 4. Shade the area between the two lines using polygon()
-# rgb(..., alpha = 0.2) makes the fill semi-transparent
-polygon(c(x_vals, rev(x_vals)), 
-        c(lowerLine, rev(upperLine)), 
-        col = rgb(0.561, 0.176, 0.337, alpha = 0.25), 
-        border = NA)
-
-text(0, 9, "g)", cex = 2)
-
-###############################################################
-betaChillSp <- data.frame(ModelFit$betaChillSp) 
-betaChillSpMean <- colMeans(betaChillSp)
-bc_quan <- apply(betaChillSp, 2, quantile2575)
-
-bcs <- rbind(betaChillSpMean, bc_quan)
-bcs_t <- t(bcs)
-bcs_df <- data.frame(bcs_t)
-colnames(bcs_df)[colnames(bcs_df) == "X25."] <- "chill25"
-colnames(bcs_df)[colnames(bcs_df) == "X75."] <- "chill75"
-bcs_df$species <- specieslist
-
-muChillSp <- data.frame(ModelFit$muChillSp)
-muChillSpMean <- colMeans(muChillSp)
-a5 <- quantile(muChillSp$ModelFit.muChillSp, prob = c(0.25))
-a95 <- quantile(muChillSp$ModelFit.muChillSp, prob = c(0.75))
-apoly <- subset(muChillSp, ModelFit.muChillSp > a5 & ModelFit.muChillSp < a95)
-
-betaTraitxChill<- data.frame(ModelFit$betaTraitxChill)
-b5 <- quantile(betaTraitxChill$ModelFit.betaTraitxChill, prob = c(0.25))
-b95 <- quantile(betaTraitxChill$ModelFit.betaTraitxChill, prob = c(0.75))
-bpolly <- subset(betaTraitxChill, ModelFit.betaTraitxChill > b5 & ModelFit.betaTraitxChill < b95)
-betaTraitxChillMean <- colMeans(betaTraitxChill)
-
-mg_df_shrub <- mg_df[mg_df$species %in% shrubs, ]
-mg_df_tree <- mg_df[mg_df$species %in% trees, ]
-
-bcs_df_shrub <- bcs_df[bcs_df$species %in% shrubs, ]
-bcs_df_tree <- bcs_df[bcs_df$species %in% trees, ]
-
-#pdf("figures/cuetraitHundoh.pdf", height = 4, width = 5)
-#par(mar = c(5, 5, 2, 2), mfrow = c(1,1))
-plot( x= mg_df$muSpMean, y = bcs_df$betaChillSpMean, type="n", xlim = c(min(mg_df$trait25), max(mg_df$trait75)), 
-      ylim = c(min(bcs_df$chill25), 10), 
-      ylab = "Species-level chilling slope", xlab = "Diameter at breast height (cm)", cex.lab = 2.25, cex.axis = 2) # blank plot with x range 
-# 3 columns, mean, quantile
-# min and max defined by quantiles
-#mtext(side = 3, text = "Chilling", adj = 0, cex = 1.5)
-# for(j in 1:length(apoly[,1])){   abline(a = apoly[j,], b = bpolly[j,], col= "#E0E0E0") 
-# }
-# # for(j in 1:length(muChillSp[,1])){
-# #   abline(a = muChillSp[j,], b = betaTraitxChillMean, col=alpha("#73d2de", 0.085))
+# # # for(j in 1:length(muForceSp[,1])){
+# # #   abline(a = muForceSp[j,], b = betaTraitxForceMean, col=alpha("#73d2de", 0.085))
+# # # }
+# # abline(a=muForceSpMean, b=betaTraitxForceMean, col = "black")
+# 
+# 
+# arrows(
+#   mg_df_shrub[,"muSpMean"], # x mean
+#   bfs_df_shrub[,"force25"], # y 25
+#   mg_df_shrub[,"muSpMean"],
+#   bfs_df_shrub[,"force75"],
+#   length = 0, col= "#218380", lwd = 2
+# )
+# 
+# arrows(
+#   mg_df_shrub[,"trait25"], # x mean
+#   bfs_df_shrub[,"betaForceSpMean"], # y 25
+#   mg_df_shrub[,"trait75"], # x mean
+#   bfs_df_shrub[,"betaForceSpMean"],
+#   length = 0, col = "#218380", lwd = 2
+# )
+# 
+# # abline(lm(bfs_df_shrub$betaForceSpMean ~ mg_df_shrub$muSpMean), col = "#218380", lwd = 2, lty = 2)
+# # 
+# # htFit <- lm(bfs_df_shrub$betaForceSpMean ~ mg_df_shrub$muSpMean)
+# # x_vals <- seq(0, 10, length.out = 200)
+# # 
+# # lowerFit <- lm(bfs_df_shrub$force25 ~ mg_df_shrub$trait25)
+# # upperFit <- lm(bfs_df_shrub$force75 ~ mg_df_shrub$trait75)
+# # 
+# # upperLine <- coef(upperFit)[1] + coef(upperFit)[2] * x_vals
+# # lowerLine <- coef(lowerFit)[1] + coef(lowerFit)[2] * x_vals
+# # 
+# # # 4. Shade the area between the two lines using polygon()
+# # # rgb(..., alpha = 0.2) makes the fill semi-transparent
+# # polygon(c(x_vals, rev(x_vals)), 
+# #         c(lowerLine, rev(upperLine)), 
+# #         col = rgb(0.129, 0.514, 0.502, alpha = 0.25), 
+# #         border = NA)
+# 
+# arrows(
+#   mg_df_tree[,"muSpMean"], # x mean
+#   bfs_df_tree[,"force25"], # y 25
+#   mg_df_tree[,"muSpMean"],
+#   bfs_df_tree[,"force75"],
+#   length = 0, col= "#8f2d56", lwd = 2
+# )
+# 
+# arrows(
+#   mg_df_tree[,"trait25"], # x mean
+#   bfs_df_tree[,"betaForceSpMean"], # y 25
+#   mg_df_tree[,"trait75"], # x mean
+#   bfs_df_tree[,"betaForceSpMean"],
+#   length = 0, col = "#8f2d56", lwd = 2
+# )
+# 
+# # abline(lm(bfs_df_tree$betaForceSpMean ~ mg_df_tree$muSpMean), col = "#8f2d56", lwd = 2, lty = 2)
+# # 
+# # lowerFit <- lm(bfs_df_tree$force25 ~ mg_df_tree$trait25)
+# # upperFit <- lm(bfs_df_tree$force75 ~ mg_df_tree$trait75)
+# # 
+# # upperLine <- coef(upperFit)[1] + coef(upperFit)[2] * x_vals
+# # lowerLine <- coef(lowerFit)[1] + coef(lowerFit)[2] * x_vals
+# # 
+# # # 4. Shade the area between the two lines using polygon()
+# # # rgb(..., alpha = 0.2) makes the fill semi-transparent
+# # polygon(c(x_vals, rev(x_vals)), 
+# #         c(lowerLine, rev(upperLine)), 
+# #         col = rgb(0.561, 0.176, 0.337, alpha = 0.25), 
+# #         border = NA)
+# 
+# text(0, 9, "g)", cex = 2)
+# 
+# ###############################################################
+# betaChillSp <- data.frame(ModelFit$betaChillSp) 
+# betaChillSpMean <- colMeans(betaChillSp)
+# bc_quan <- apply(betaChillSp, 2, quantile2575)
+# 
+# bcs <- rbind(betaChillSpMean, bc_quan)
+# bcs_t <- t(bcs)
+# bcs_df <- data.frame(bcs_t)
+# colnames(bcs_df)[colnames(bcs_df) == "X25."] <- "chill25"
+# colnames(bcs_df)[colnames(bcs_df) == "X75."] <- "chill75"
+# bcs_df$species <- specieslist
+# 
+# muChillSp <- data.frame(ModelFit$muChillSp)
+# muChillSpMean <- colMeans(muChillSp)
+# a5 <- quantile(muChillSp$ModelFit.muChillSp, prob = c(0.25))
+# a95 <- quantile(muChillSp$ModelFit.muChillSp, prob = c(0.75))
+# apoly <- subset(muChillSp, ModelFit.muChillSp > a5 & ModelFit.muChillSp < a95)
+# 
+# betaTraitxChill<- data.frame(ModelFit$betaTraitxChill)
+# b5 <- quantile(betaTraitxChill$ModelFit.betaTraitxChill, prob = c(0.25))
+# b95 <- quantile(betaTraitxChill$ModelFit.betaTraitxChill, prob = c(0.75))
+# bpolly <- subset(betaTraitxChill, ModelFit.betaTraitxChill > b5 & ModelFit.betaTraitxChill < b95)
+# betaTraitxChillMean <- colMeans(betaTraitxChill)
+# 
+# mg_df_shrub <- mg_df[mg_df$species %in% shrubs, ]
+# mg_df_tree <- mg_df[mg_df$species %in% trees, ]
+# 
+# bcs_df_shrub <- bcs_df[bcs_df$species %in% shrubs, ]
+# bcs_df_tree <- bcs_df[bcs_df$species %in% trees, ]
+# 
+# #pdf("figures/cuetraitHundoh.pdf", height = 4, width = 5)
+# #par(mar = c(5, 5, 2, 2), mfrow = c(1,1))
+# plot( x= mg_df$muSpMean, y = bcs_df$betaChillSpMean, type="n", xlim = c(min(mg_df$trait25), max(mg_df$trait75)), 
+#       ylim = c(min(bcs_df$chill25), 10), 
+#       ylab = "Species-level chilling slope", xlab = "Diameter at breast height (cm)", cex.lab = 2.25, cex.axis = 2) # blank plot with x range 
+# # 3 columns, mean, quantile
+# # min and max defined by quantiles
+# #mtext(side = 3, text = "Chilling", adj = 0, cex = 1.5)
+# # for(j in 1:length(apoly[,1])){   abline(a = apoly[j,], b = bpolly[j,], col= "#E0E0E0") 
 # # }
-# abline(a=muChillSpMean, b=betaTraitxChillMean, col = "black")
-
-
-arrows(
-  mg_df_shrub[,"muSpMean"], # x mean
-  bcs_df_shrub[,"chill25"], # y 25
-  mg_df_shrub[,"muSpMean"],
-  bcs_df_shrub[,"chill75"],
-  length = 0, col= "#218380", lwd = 2
-)
-
-arrows(
-  mg_df_shrub[,"trait25"], # x mean
-  bcs_df_shrub[,"betaChillSpMean"], # y 25
-  mg_df_shrub[,"trait75"], # x mean
-  bcs_df_shrub[,"betaChillSpMean"],
-  length = 0, col = "#218380", lwd = 2
-)
-
-abline(lm(bfs_df_shrub$betaForceSpMean ~ mg_df_shrub$muSpMean), col = "#218380", lwd = 2, lty = 2)
-
-htFit <- lm(bfs_df_shrub$betaForceSpMean ~ mg_df_shrub$muSpMean)
-x_vals <- seq(0, 10, length.out = 200)
-
-lowerFit <- lm(bfs_df_shrub$force25 ~ mg_df_shrub$trait25)
-upperFit <- lm(bfs_df_shrub$force75 ~ mg_df_shrub$trait75)
-
-upperLine <- coef(upperFit)[1] + coef(upperFit)[2] * x_vals
-lowerLine <- coef(lowerFit)[1] + coef(lowerFit)[2] * x_vals
-
-# 4. Shade the area between the two lines using polygon()
-# rgb(..., alpha = 0.2) makes the fill semi-transparent
-polygon(c(x_vals, rev(x_vals)), 
-        c(lowerLine, rev(upperLine)), 
-        col = rgb(0.129, 0.514, 0.502, alpha = 0.25), 
-        border = NA)
-
-
-arrows(
-  mg_df_tree[,"muSpMean"], # x mean
-  bcs_df_tree[,"chill25"], # y 25
-  mg_df_tree[,"muSpMean"],
-  bcs_df_tree[,"chill75"],
-  length = 0, col= "#8f2d56", lwd = 2
-)
-
-arrows(
-  mg_df_tree[,"trait25"], # x mean
-  bcs_df_tree[,"betaChillSpMean"], # y 25
-  mg_df_tree[,"trait75"], # x mean
-  bcs_df_tree[,"betaChillSpMean"],
-  length = 0, col = "#8f2d56", lwd = 2
-)
-
-abline(lm(bfs_df_tree$betaForceSpMean ~ mg_df_tree$muSpMean), col = "#8f2d56", lwd = 2, lty = 2)
-
-lowerFit <- lm(bfs_df_tree$force25 ~ mg_df_tree$trait25)
-upperFit <- lm(bfs_df_tree$force75 ~ mg_df_tree$trait75)
-
-upperLine <- coef(upperFit)[1] + coef(upperFit)[2] * x_vals
-lowerLine <- coef(lowerFit)[1] + coef(lowerFit)[2] * x_vals
-
-# 4. Shade the area between the two lines using polygon()
-# rgb(..., alpha = 0.2) makes the fill semi-transparent
-polygon(c(x_vals, rev(x_vals)), 
-        c(lowerLine, rev(upperLine)), 
-        col = rgb(0.561, 0.176, 0.337, alpha = 0.25), 
-        border = NA)
-
-
-text(0, 9, "h)", cex = 2)
+# # # for(j in 1:length(muChillSp[,1])){
+# # #   abline(a = muChillSp[j,], b = betaTraitxChillMean, col=alpha("#73d2de", 0.085))
+# # # }
+# # abline(a=muChillSpMean, b=betaTraitxChillMean, col = "black")
+# 
+# 
+# arrows(
+#   mg_df_shrub[,"muSpMean"], # x mean
+#   bcs_df_shrub[,"chill25"], # y 25
+#   mg_df_shrub[,"muSpMean"],
+#   bcs_df_shrub[,"chill75"],
+#   length = 0, col= "#218380", lwd = 2
+# )
+# 
+# arrows(
+#   mg_df_shrub[,"trait25"], # x mean
+#   bcs_df_shrub[,"betaChillSpMean"], # y 25
+#   mg_df_shrub[,"trait75"], # x mean
+#   bcs_df_shrub[,"betaChillSpMean"],
+#   length = 0, col = "#218380", lwd = 2
+# )
+# 
+# # abline(lm(bfs_df_shrub$betaForceSpMean ~ mg_df_shrub$muSpMean), col = "#218380", lwd = 2, lty = 2)
+# # 
+# # htFit <- lm(bfs_df_shrub$betaForceSpMean ~ mg_df_shrub$muSpMean)
+# # x_vals <- seq(0, 10, length.out = 200)
+# # 
+# # lowerFit <- lm(bfs_df_shrub$force25 ~ mg_df_shrub$trait25)
+# # upperFit <- lm(bfs_df_shrub$force75 ~ mg_df_shrub$trait75)
+# # 
+# # upperLine <- coef(upperFit)[1] + coef(upperFit)[2] * x_vals
+# # lowerLine <- coef(lowerFit)[1] + coef(lowerFit)[2] * x_vals
+# # 
+# # # 4. Shade the area between the two lines using polygon()
+# # # rgb(..., alpha = 0.2) makes the fill semi-transparent
+# # polygon(c(x_vals, rev(x_vals)), 
+# #         c(lowerLine, rev(upperLine)), 
+# #         col = rgb(0.129, 0.514, 0.502, alpha = 0.25), 
+# #         border = NA)
+# # 
+# 
+# arrows(
+#   mg_df_tree[,"muSpMean"], # x mean
+#   bcs_df_tree[,"chill25"], # y 25
+#   mg_df_tree[,"muSpMean"],
+#   bcs_df_tree[,"chill75"],
+#   length = 0, col= "#8f2d56", lwd = 2
+# )
+# 
+# arrows(
+#   mg_df_tree[,"trait25"], # x mean
+#   bcs_df_tree[,"betaChillSpMean"], # y 25
+#   mg_df_tree[,"trait75"], # x mean
+#   bcs_df_tree[,"betaChillSpMean"],
+#   length = 0, col = "#8f2d56", lwd = 2
+# )
+# 
+# # abline(lm(bfs_df_tree$betaForceSpMean ~ mg_df_tree$muSpMean), col = "#8f2d56", lwd = 2, lty = 2)
+# # 
+# # lowerFit <- lm(bps_df_tree$chill25 ~ mg_df_tree$trait25)
+# # upperFit <- lm(bps_df_tree$chill75 ~ mg_df_tree$trait75)
+# # 
+# # upperLine <- coef(upperFit)[1] + coef(upperFit)[2] * x_vals
+# # lowerLine <- coef(lowerFit)[1] + coef(lowerFit)[2] * x_vals
+# # 
+# # # 4. Shade the area between the two lines using polygon()
+# # # rgb(..., alpha = 0.2) makes the fill semi-transparent
+# # polygon(c(x_vals, rev(x_vals)), 
+# #         c(lowerLine, rev(upperLine)), 
+# #         col = rgb(0.561, 0.176, 0.337, alpha = 0.25), 
+# #         border = NA)
+# 
+# 
+# text(0, 9, "h)", cex = 2)
 
 ###############################################################
 betaPhotoSp <- data.frame(ModelFit$betaPhotoSp)
@@ -828,13 +832,13 @@ plot( x= mg_df$muSpMean, y = bps_df$betaPhotoSpMean, type="n", xlim = c(min(mg_d
 # 3 columns, mean, quantile
 # min and max defined by quantiles
 #mtext(side = 3, text = "Photoperiod", adj = 0, cex = 1.5)  
-for(j in 1:length(apoly[,1])){abline(a = apoly[j,], b = bpolly[j,], col= "#E0E0E0") 
-}
+# for(j in 1:length(apoly[,1])){abline(a = apoly[j,], b = bpolly[j,], col= "#E0E0E0") 
+# }
 
 # for(j in 1:length(muPhotoSp[,1])){
 #   abline(a = muPhotoSp[j,], b = betaTraitxPhotoMean, col=alpha("#73d2de", 0.085))
 # }
-abline(a=muPhotoSpMean, b=betaTraitxPhotoMean, col = "black")
+# abline(a=muPhotoSpMean, b=betaTraitxPhotoMean, col = "black")
 
 
 arrows(
@@ -853,13 +857,13 @@ arrows(
   length = 0, col = "#218380", lwd = 2
 )
 
-abline(lm(bfs_df_shrub$betaForceSpMean ~ mg_df_shrub$muSpMean), col = "#218380", lwd = 2, lty = 2)
+abline(lm(bps_df_shrub$betaPhotoSpMean ~ mg_df_shrub$muSpMean), col = "#218380", lwd = 2, lty = 2)
 
-htFit <- lm(bfs_df_shrub$betaForceSpMean ~ mg_df_shrub$muSpMean)
-x_vals <- seq(0, 10, length.out = 200)
+htFit <- lm(bps_df_shrub$betaPhotoSpMean ~ mg_df_shrub$muSpMean)
+x_vals <- seq(0, max(mg_df$trait75), length.out = 200)
 
-lowerFit <- lm(bfs_df_shrub$force25 ~ mg_df_shrub$trait25)
-upperFit <- lm(bfs_df_shrub$force75 ~ mg_df_shrub$trait75)
+lowerFit <- lm(bps_df_shrub$photo25 ~ mg_df_shrub$trait25)
+upperFit <- lm(bps_df_shrub$photo75 ~ mg_df_shrub$trait75)
 
 upperLine <- coef(upperFit)[1] + coef(upperFit)[2] * x_vals
 lowerLine <- coef(lowerFit)[1] + coef(lowerFit)[2] * x_vals
@@ -887,10 +891,10 @@ arrows(
   length = 0, col = "#8f2d56", lwd = 2
 )
 
-abline(lm(bfs_df_tree$betaForceSpMean ~ mg_df_tree$muSpMean), col = "#8f2d56", lwd = 2, lty = 2)
+abline(lm(bps_df_tree$betaPhotoSpMean ~ mg_df_tree$muSpMean), col = "#8f2d56", lwd = 2, lty = 2)
 
-lowerFit <- lm(bfs_df_tree$force25 ~ mg_df_tree$trait25)
-upperFit <- lm(bfs_df_tree$force75 ~ mg_df_tree$trait75)
+lowerFit <- lm(bps_df_tree$photo25 ~ mg_df_tree$trait25)
+upperFit <- lm(bps_df_tree$photo75 ~ mg_df_tree$trait75)
 
 upperLine <- coef(upperFit)[1] + coef(upperFit)[2] * x_vals
 lowerLine <- coef(lowerFit)[1] + coef(lowerFit)[2] * x_vals
@@ -902,7 +906,7 @@ polygon(c(x_vals, rev(x_vals)),
         col = rgb(0.561, 0.176, 0.337, alpha = 0.25), 
         border = NA)
 
-text(0, 9, "i)", cex = 2)
+text(0.55, 9, "b)", cex = 3)
 
 ###############################################################
 ####################
@@ -959,206 +963,206 @@ bfs_df_tree <- bfs_df[bfs_df$species %in% trees, ]
 
 #pdf("figures/cuetraitHundoj.pdf", height = 4, width = 5)
 # par(mgp = c(3.5, 1,0))
-plot( x= mg_df$muSpMean, y = bfs_df$betaForceSpMean, type="n", xlim = c(min(mg_df$trait25), max(mg_df$trait75)), 
-      ylim = c(min(bfs_df$force25), 10), 
-      ylab = "Species-level forcing slope", 
-      xlab = bquote('Wood density'~(g/cm^3)), cex.lab = 2.25, cex.axis = 2) # blank plot with x range 
-# 3 columns, mean, quantile
-# min and max defined by quantiles
-#mtext(side = 3, text = "Forcing", adj = 0, cex = 1.5)
-
-# for(j in 1:length(apoly[,1])){   
-#   abline(a = apoly[j,], b = bpolly[j,], col= "#E0E0E0") 
-# }
+# plot( x= mg_df$muSpMean, y = bfs_df$betaForceSpMean, type="n", xlim = c(min(mg_df$trait25), max(mg_df$trait75)), 
+#       ylim = c(min(bfs_df$force25), 10), 
+#       ylab = "Species-level forcing slope", 
+#       xlab = bquote('Wood density'~(g/cm^3)), cex.lab = 2.25, cex.axis = 2) # blank plot with x range 
+# # 3 columns, mean, quantile
+# # min and max defined by quantiles
+# #mtext(side = 3, text = "Forcing", adj = 0, cex = 1.5)
 # 
-# # for(j in 1:length(muForceSp[,1])){
-# #   abline(a = muForceSp[j,], b = betaTraitxForceMean, col=alpha("#73d2de", 0.085))
+# # for(j in 1:length(apoly[,1])){   
+# #   abline(a = apoly[j,], b = bpolly[j,], col= "#E0E0E0") 
 # # }
-# abline(a=muForceSpMean, b=betaTraitxForceMean, col = "black")
-
-
-arrows(
-  mg_df_shrub[,"muSpMean"], # x mean
-  bfs_df_shrub[,"force25"], # y 25
-  mg_df_shrub[,"muSpMean"],
-  bfs_df_shrub[,"force75"],
-  length = 0, col= "#218380", lwd = 2
-)
-
-arrows(
-  mg_df_shrub[,"trait25"], # x mean
-  bfs_df_shrub[,"betaForceSpMean"], # y 25
-  mg_df_shrub[,"trait75"], # x mean
-  bfs_df_shrub[,"betaForceSpMean"],
-  length = 0, col = "#218380", lwd = 2
-)
-
-abline(lm(bfs_df_shrub$betaForceSpMean ~ mg_df_shrub$muSpMean), col = "#218380", lwd = 2, lty = 2)
-
-htFit <- lm(bfs_df_shrub$betaForceSpMean ~ mg_df_shrub$muSpMean)
-x_vals <- seq(0, 10, length.out = 200)
-
-lowerFit <- lm(bfs_df_shrub$force25 ~ mg_df_shrub$trait25)
-upperFit <- lm(bfs_df_shrub$force75 ~ mg_df_shrub$trait75)
-
-upperLine <- coef(upperFit)[1] + coef(upperFit)[2] * x_vals
-lowerLine <- coef(lowerFit)[1] + coef(lowerFit)[2] * x_vals
-
-# 4. Shade the area between the two lines using polygon()
-# rgb(..., alpha = 0.2) makes the fill semi-transparent
-polygon(c(x_vals, rev(x_vals)), 
-        c(lowerLine, rev(upperLine)), 
-        col = rgb(0.129, 0.514, 0.502, alpha = 0.25), 
-        border = NA)
-
-arrows(
-  mg_df_tree[,"muSpMean"], # x mean
-  bfs_df_tree[,"force25"], # y 25
-  mg_df_tree[,"muSpMean"],
-  bfs_df_tree[,"force75"],
-  length = 0, col= "#8f2d56", lwd = 2
-)
-
-arrows(
-  mg_df_tree[,"trait25"], # x mean
-  bfs_df_tree[,"betaForceSpMean"], # y 25
-  mg_df_tree[,"trait75"], # x mean
-  bfs_df_tree[,"betaForceSpMean"],
-  length = 0, col = "#8f2d56", lwd = 2
-)
-
-abline(lm(bfs_df_tree$betaForceSpMean ~ mg_df_tree$muSpMean), col = "#8f2d56", lwd = 2, lty = 2)
-
-lowerFit <- lm(bfs_df_tree$force25 ~ mg_df_tree$trait25)
-upperFit <- lm(bfs_df_tree$force75 ~ mg_df_tree$trait75)
-
-upperLine <- coef(upperFit)[1] + coef(upperFit)[2] * x_vals
-lowerLine <- coef(lowerFit)[1] + coef(lowerFit)[2] * x_vals
-
-# 4. Shade the area between the two lines using polygon()
-# rgb(..., alpha = 0.2) makes the fill semi-transparent
-polygon(c(x_vals, rev(x_vals)), 
-        c(lowerLine, rev(upperLine)), 
-        col = rgb(0.561, 0.176, 0.337, alpha = 0.25), 
-        border = NA)
-
-text(0.01, 9, "j)", cex = 2)
-
-###############################################################
-betaChillSp <- data.frame(ModelFit$betaChillSp)
-betaChillSpMean <- colMeans(betaChillSp)
-bc_quan <- apply(betaChillSp, 2, quantile2575)
-
-bcs <- rbind(betaChillSpMean, bc_quan)
-bcs_t <- t(bcs)
-bcs_df <- data.frame(bcs_t)
-colnames(bcs_df)[colnames(bcs_df) == "X25."] <- "chill25"
-colnames(bcs_df)[colnames(bcs_df) == "X75."] <- "chill75"
-bcs_df$species <- specieslist
-
-muChillSp <- data.frame(ModelFit$muChillSp)
-muChillSpMean <- colMeans(muChillSp)
-a5 <- quantile(muChillSp$ModelFit.muChillSp, prob = c(0.25))
-a95 <- quantile(muChillSp$ModelFit.muChillSp, prob = c(0.75))
-apoly <- subset(muChillSp, ModelFit.muChillSp > a5 & ModelFit.muChillSp < a95)
-
-betaTraitxChill<- data.frame(ModelFit$betaTraitxChill)
-b5 <- quantile(betaTraitxChill$ModelFit.betaTraitxChill, prob = c(0.25))
-b95 <- quantile(betaTraitxChill$ModelFit.betaTraitxChill, prob = c(0.75))
-bpolly <- subset(betaTraitxChill, ModelFit.betaTraitxChill > b5 & ModelFit.betaTraitxChill < b95)
-betaTraitxChillMean <- colMeans(betaTraitxChill)
-
-mg_df_shrub <- mg_df[mg_df$species %in% shrubs, ]
-mg_df_tree <- mg_df[mg_df$species %in% trees, ]
-
-bcs_df_shrub <- bcs_df[bcs_df$species %in% shrubs, ]
-bcs_df_tree <- bcs_df[bcs_df$species %in% trees, ]
-
-#pdf("figures/cuetraitHundok.pdf", height = 4, width = 5)
-#par(mar = c(5, 5, 2, 2), mfrow = c(1,1))
-plot( x= mg_df$muSpMean, y = bcs_df$betaChillSpMean, type="n", xlim = c(min(mg_df$trait25), max(mg_df$trait75)), 
-      ylim = c(min(bcs_df$chill25), 10), 
-      ylab = "Species-level chilling slope", xlab = bquote('Wood density'~(g/cm^3)), cex.lab = 2.25, cex.axis = 2) # blank plot with x range 
-# 3 columns, mean, quantile
-# min and max defined by quantiles
-#mtext(side = 3, text = "Chilling", adj = 0, cex = 1.5)
-# for(j in 1:length(apoly[,1])){   
-#   abline(a = apoly[j,], b = bpolly[j,], col= "#E0E0E0") 
-# }
+# # 
+# # # for(j in 1:length(muForceSp[,1])){
+# # #   abline(a = muForceSp[j,], b = betaTraitxForceMean, col=alpha("#73d2de", 0.085))
+# # # }
+# # abline(a=muForceSpMean, b=betaTraitxForceMean, col = "black")
 # 
-# # for(j in 1:length(muChillSp[,1])){
-# #   abline(a = muChillSp[j,], b = betaTraitxChillMean, col=alpha("#73d2de", 0.085))
+# 
+# arrows(
+#   mg_df_shrub[,"muSpMean"], # x mean
+#   bfs_df_shrub[,"force25"], # y 25
+#   mg_df_shrub[,"muSpMean"],
+#   bfs_df_shrub[,"force75"],
+#   length = 0, col= "#218380", lwd = 2
+# )
+# 
+# arrows(
+#   mg_df_shrub[,"trait25"], # x mean
+#   bfs_df_shrub[,"betaForceSpMean"], # y 25
+#   mg_df_shrub[,"trait75"], # x mean
+#   bfs_df_shrub[,"betaForceSpMean"],
+#   length = 0, col = "#218380", lwd = 2
+# )
+# 
+# # abline(lm(bfs_df_shrub$betaForceSpMean ~ mg_df_shrub$muSpMean), col = "#218380", lwd = 2, lty = 2)
+# # 
+# # htFit <- lm(bfs_df_shrub$betaForceSpMean ~ mg_df_shrub$muSpMean)
+# # x_vals <- seq(0, 10, length.out = 200)
+# # 
+# # lowerFit <- lm(bfs_df_shrub$force25 ~ mg_df_shrub$trait25)
+# # upperFit <- lm(bfs_df_shrub$force75 ~ mg_df_shrub$trait75)
+# # 
+# # upperLine <- coef(upperFit)[1] + coef(upperFit)[2] * x_vals
+# # lowerLine <- coef(lowerFit)[1] + coef(lowerFit)[2] * x_vals
+# # 
+# # # 4. Shade the area between the two lines using polygon()
+# # # rgb(..., alpha = 0.2) makes the fill semi-transparent
+# # polygon(c(x_vals, rev(x_vals)), 
+# #         c(lowerLine, rev(upperLine)), 
+# #         col = rgb(0.129, 0.514, 0.502, alpha = 0.25), 
+# #         border = NA)
+# 
+# arrows(
+#   mg_df_tree[,"muSpMean"], # x mean
+#   bfs_df_tree[,"force25"], # y 25
+#   mg_df_tree[,"muSpMean"],
+#   bfs_df_tree[,"force75"],
+#   length = 0, col= "#8f2d56", lwd = 2
+# )
+# 
+# arrows(
+#   mg_df_tree[,"trait25"], # x mean
+#   bfs_df_tree[,"betaForceSpMean"], # y 25
+#   mg_df_tree[,"trait75"], # x mean
+#   bfs_df_tree[,"betaForceSpMean"],
+#   length = 0, col = "#8f2d56", lwd = 2
+# )
+# 
+# # abline(lm(bfs_df_tree$betaForceSpMean ~ mg_df_tree$muSpMean), col = "#8f2d56", lwd = 2, lty = 2)
+# # 
+# # lowerFit <- lm(bfs_df_tree$force25 ~ mg_df_tree$trait25)
+# # upperFit <- lm(bfs_df_tree$force75 ~ mg_df_tree$trait75)
+# # 
+# # upperLine <- coef(upperFit)[1] + coef(upperFit)[2] * x_vals
+# # lowerLine <- coef(lowerFit)[1] + coef(lowerFit)[2] * x_vals
+# # 
+# # # 4. Shade the area between the two lines using polygon()
+# # # rgb(..., alpha = 0.2) makes the fill semi-transparent
+# # polygon(c(x_vals, rev(x_vals)), 
+# #         c(lowerLine, rev(upperLine)), 
+# #         col = rgb(0.561, 0.176, 0.337, alpha = 0.25), 
+# #         border = NA)
+# 
+# text(0.01, 9, "j)", cex = 2)
+# 
+# ###############################################################
+# betaChillSp <- data.frame(ModelFit$betaChillSp)
+# betaChillSpMean <- colMeans(betaChillSp)
+# bc_quan <- apply(betaChillSp, 2, quantile2575)
+# 
+# bcs <- rbind(betaChillSpMean, bc_quan)
+# bcs_t <- t(bcs)
+# bcs_df <- data.frame(bcs_t)
+# colnames(bcs_df)[colnames(bcs_df) == "X25."] <- "chill25"
+# colnames(bcs_df)[colnames(bcs_df) == "X75."] <- "chill75"
+# bcs_df$species <- specieslist
+# 
+# muChillSp <- data.frame(ModelFit$muChillSp)
+# muChillSpMean <- colMeans(muChillSp)
+# a5 <- quantile(muChillSp$ModelFit.muChillSp, prob = c(0.25))
+# a95 <- quantile(muChillSp$ModelFit.muChillSp, prob = c(0.75))
+# apoly <- subset(muChillSp, ModelFit.muChillSp > a5 & ModelFit.muChillSp < a95)
+# 
+# betaTraitxChill<- data.frame(ModelFit$betaTraitxChill)
+# b5 <- quantile(betaTraitxChill$ModelFit.betaTraitxChill, prob = c(0.25))
+# b95 <- quantile(betaTraitxChill$ModelFit.betaTraitxChill, prob = c(0.75))
+# bpolly <- subset(betaTraitxChill, ModelFit.betaTraitxChill > b5 & ModelFit.betaTraitxChill < b95)
+# betaTraitxChillMean <- colMeans(betaTraitxChill)
+# 
+# mg_df_shrub <- mg_df[mg_df$species %in% shrubs, ]
+# mg_df_tree <- mg_df[mg_df$species %in% trees, ]
+# 
+# bcs_df_shrub <- bcs_df[bcs_df$species %in% shrubs, ]
+# bcs_df_tree <- bcs_df[bcs_df$species %in% trees, ]
+# 
+# #pdf("figures/cuetraitHundok.pdf", height = 4, width = 5)
+# #par(mar = c(5, 5, 2, 2), mfrow = c(1,1))
+# plot( x= mg_df$muSpMean, y = bcs_df$betaChillSpMean, type="n", xlim = c(min(mg_df$trait25), max(mg_df$trait75)), 
+#       ylim = c(min(bcs_df$chill25), 10), 
+#       ylab = "Species-level chilling slope", xlab = bquote('Wood density'~(g/cm^3)), cex.lab = 2.25, cex.axis = 2) # blank plot with x range 
+# # 3 columns, mean, quantile
+# # min and max defined by quantiles
+# #mtext(side = 3, text = "Chilling", adj = 0, cex = 1.5)
+# # for(j in 1:length(apoly[,1])){   
+# #   abline(a = apoly[j,], b = bpolly[j,], col= "#E0E0E0") 
 # # }
-# abline(a=muChillSpMean, b=betaTraitxChillMean, col = "black")
-
-
-arrows(
-  mg_df_shrub[,"muSpMean"], # x mean
-  bcs_df_shrub[,"chill25"], # y 25
-  mg_df_shrub[,"muSpMean"],
-  bcs_df_shrub[,"chill75"],
-  length = 0, col= "#218380", lwd = 2
-)
-
-arrows(
-  mg_df_shrub[,"trait25"], # x mean
-  bcs_df_shrub[,"betaChillSpMean"], # y 25
-  mg_df_shrub[,"trait75"], # x mean
-  bcs_df_shrub[,"betaChillSpMean"],
-  length = 0, col = "#218380", lwd = 2
-)
-
-abline(lm(bfs_df_shrub$betaForceSpMean ~ mg_df_shrub$muSpMean), col = "#218380", lwd = 2, lty = 2)
-
-htFit <- lm(bfs_df_shrub$betaForceSpMean ~ mg_df_shrub$muSpMean)
-x_vals <- seq(0, 10, length.out = 200)
-
-lowerFit <- lm(bfs_df_shrub$force25 ~ mg_df_shrub$trait25)
-upperFit <- lm(bfs_df_shrub$force75 ~ mg_df_shrub$trait75)
-
-upperLine <- coef(upperFit)[1] + coef(upperFit)[2] * x_vals
-lowerLine <- coef(lowerFit)[1] + coef(lowerFit)[2] * x_vals
-
-# 4. Shade the area between the two lines using polygon()
-# rgb(..., alpha = 0.2) makes the fill semi-transparent
-polygon(c(x_vals, rev(x_vals)), 
-        c(lowerLine, rev(upperLine)), 
-        col = rgb(0.129, 0.514, 0.502, alpha = 0.25), 
-        border = NA)
-
-arrows(
-  mg_df_tree[,"muSpMean"], # x mean
-  bcs_df_tree[,"chill25"], # y 25
-  mg_df_tree[,"muSpMean"],
-  bcs_df_tree[,"chill75"],
-  length = 0, col= "#8f2d56", lwd = 2
-)
-
-arrows(
-  mg_df_tree[,"trait25"], # x mean
-  bcs_df_tree[,"betaChillSpMean"], # y 25
-  mg_df_tree[,"trait75"], # x mean
-  bcs_df_tree[,"betaChillSpMean"],
-  length = 0, col = "#8f2d56", lwd = 2
-)
-
-abline(lm(bfs_df_tree$betaForceSpMean ~ mg_df_tree$muSpMean), col = "#8f2d56", lwd = 2, lty = 2)
-
-lowerFit <- lm(bfs_df_tree$force25 ~ mg_df_tree$trait25)
-upperFit <- lm(bfs_df_tree$force75 ~ mg_df_tree$trait75)
-
-upperLine <- coef(upperFit)[1] + coef(upperFit)[2] * x_vals
-lowerLine <- coef(lowerFit)[1] + coef(lowerFit)[2] * x_vals
-
-# 4. Shade the area between the two lines using polygon()
-# rgb(..., alpha = 0.2) makes the fill semi-transparent
-polygon(c(x_vals, rev(x_vals)), 
-        c(lowerLine, rev(upperLine)), 
-        col = rgb(0.561, 0.176, 0.337, alpha = 0.25), 
-        border = NA)
-
-
-text(0.01, 9, "k)", cex = 2)
+# # 
+# # # for(j in 1:length(muChillSp[,1])){
+# # #   abline(a = muChillSp[j,], b = betaTraitxChillMean, col=alpha("#73d2de", 0.085))
+# # # }
+# # abline(a=muChillSpMean, b=betaTraitxChillMean, col = "black")
+# 
+# 
+# arrows(
+#   mg_df_shrub[,"muSpMean"], # x mean
+#   bcs_df_shrub[,"chill25"], # y 25
+#   mg_df_shrub[,"muSpMean"],
+#   bcs_df_shrub[,"chill75"],
+#   length = 0, col= "#218380", lwd = 2
+# )
+# 
+# arrows(
+#   mg_df_shrub[,"trait25"], # x mean
+#   bcs_df_shrub[,"betaChillSpMean"], # y 25
+#   mg_df_shrub[,"trait75"], # x mean
+#   bcs_df_shrub[,"betaChillSpMean"],
+#   length = 0, col = "#218380", lwd = 2
+# )
+# 
+# # abline(lm(bfs_df_shrub$betaForceSpMean ~ mg_df_shrub$muSpMean), col = "#218380", lwd = 2, lty = 2)
+# # 
+# # htFit <- lm(bfs_df_shrub$betaForceSpMean ~ mg_df_shrub$muSpMean)
+# # x_vals <- seq(0, 10, length.out = 200)
+# # 
+# # lowerFit <- lm(bfs_df_shrub$force25 ~ mg_df_shrub$trait25)
+# # upperFit <- lm(bfs_df_shrub$force75 ~ mg_df_shrub$trait75)
+# # 
+# # upperLine <- coef(upperFit)[1] + coef(upperFit)[2] * x_vals
+# # lowerLine <- coef(lowerFit)[1] + coef(lowerFit)[2] * x_vals
+# # 
+# # # 4. Shade the area between the two lines using polygon()
+# # # rgb(..., alpha = 0.2) makes the fill semi-transparent
+# # polygon(c(x_vals, rev(x_vals)), 
+# #         c(lowerLine, rev(upperLine)), 
+# #         col = rgb(0.129, 0.514, 0.502, alpha = 0.25), 
+# #         border = NA)
+# 
+# arrows(
+#   mg_df_tree[,"muSpMean"], # x mean
+#   bcs_df_tree[,"chill25"], # y 25
+#   mg_df_tree[,"muSpMean"],
+#   bcs_df_tree[,"chill75"],
+#   length = 0, col= "#8f2d56", lwd = 2
+# )
+# 
+# arrows(
+#   mg_df_tree[,"trait25"], # x mean
+#   bcs_df_tree[,"betaChillSpMean"], # y 25
+#   mg_df_tree[,"trait75"], # x mean
+#   bcs_df_tree[,"betaChillSpMean"],
+#   length = 0, col = "#8f2d56", lwd = 2
+# )
+# 
+# # abline(lm(bfs_df_tree$betaForceSpMean ~ mg_df_tree$muSpMean), col = "#8f2d56", lwd = 2, lty = 2)
+# # 
+# # lowerFit <- lm(bps_df_tree$chill25 ~ mg_df_tree$trait25)
+# # upperFit <- lm(bps_df_tree$chill75 ~ mg_df_tree$trait75)
+# # 
+# # upperLine <- coef(upperFit)[1] + coef(upperFit)[2] * x_vals
+# # lowerLine <- coef(lowerFit)[1] + coef(lowerFit)[2] * x_vals
+# # 
+# # # 4. Shade the area between the two lines using polygon()
+# # # rgb(..., alpha = 0.2) makes the fill semi-transparent
+# # polygon(c(x_vals, rev(x_vals)), 
+# #         c(lowerLine, rev(upperLine)), 
+# #         col = rgb(0.561, 0.176, 0.337, alpha = 0.25), 
+# #         border = NA)
+# # 
+# 
+# text(0.01, 9, "k)", cex = 2)
 
 
 ###############################################################
@@ -1222,13 +1226,13 @@ arrows(
   length = 0, col = "#218380", lwd = 2
 )
 
-abline(lm(bfs_df_shrub$betaForceSpMean ~ mg_df_shrub$muSpMean), col = "#218380", lwd = 2, lty = 2)
+abline(lm(bps_df_shrub$betaPhotoSpMean ~ mg_df_shrub$muSpMean), col = "#218380", lwd = 2, lty = 2)
 
-htFit <- lm(bfs_df_shrub$betaForceSpMean ~ mg_df_shrub$muSpMean)
+htFit <- lm(bps_df_shrub$betaPhotoSpMean ~ mg_df_shrub$muSpMean)
 x_vals <- seq(0, 10, length.out = 200)
 
-lowerFit <- lm(bfs_df_shrub$force25 ~ mg_df_shrub$trait25)
-upperFit <- lm(bfs_df_shrub$force75 ~ mg_df_shrub$trait75)
+lowerFit <- lm(bps_df_shrub$photo25 ~ mg_df_shrub$trait25)
+upperFit <- lm(bps_df_shrub$photo75 ~ mg_df_shrub$trait75)
 
 upperLine <- coef(upperFit)[1] + coef(upperFit)[2] * x_vals
 lowerLine <- coef(lowerFit)[1] + coef(lowerFit)[2] * x_vals
@@ -1256,10 +1260,10 @@ arrows(
   length = 0, col = "#8f2d56", lwd = 2
 )
 
-abline(lm(bfs_df_tree$betaForceSpMean ~ mg_df_tree$muSpMean), col = "#8f2d56", lwd = 2, lty = 2)
+abline(lm(bps_df_tree$betaPhotoSpMean ~ mg_df_tree$muSpMean), col = "#8f2d56", lwd = 2, lty = 2)
 
-lowerFit <- lm(bfs_df_tree$force25 ~ mg_df_tree$trait25)
-upperFit <- lm(bfs_df_tree$force75 ~ mg_df_tree$trait75)
+lowerFit <- lm(bps_df_tree$photo25 ~ mg_df_tree$trait25)
+upperFit <- lm(bps_df_tree$photo75 ~ mg_df_tree$trait75)
 
 upperLine <- coef(upperFit)[1] + coef(upperFit)[2] * x_vals
 lowerLine <- coef(lowerFit)[1] + coef(lowerFit)[2] * x_vals
@@ -1271,7 +1275,7 @@ polygon(c(x_vals, rev(x_vals)),
         col = rgb(0.561, 0.176, 0.337, alpha = 0.25), 
         border = NA)
 
-text(0.01, 9, "i)", cex = 2)
+text(0.03, 9, "c)", cex = 3)
 ##########################################
 # LMA
 load("analysis/output/lmaContLatHundoLat.Rdata")
@@ -1326,202 +1330,202 @@ bfs_df_tree <- bfs_df[bfs_df$species %in% trees, ]
 
 #pdf("figures/cuetraitHundod.pdf", height = 4, width = 5)
 #par(mar = c(5, 5, 2, 2), mfrow = c(1,1))
-plot( x= mg_df$muSpMean, 
-      y = bfs_df$betaForceSpMean, type="n", 
-      xlim = c(0.02, max(mg_df$trait75)), 
-      ylim = c(min(bfs_df$force25), 10), 
-      ylab = "Species-level forcing slope", 
-      xlab = bquote('Leaf mass per area '~(g/cm^2)), cex.lab = 2.25, cex.axis = 2) # blank plot with x range 
-# 3 columns, mean, quantile
-# min and max defined by quantiles
-#mtext(side = 3, text = "Forcing", adj = 0, cex = 1.5)
-# for(j in 1:length(apoly[,1])){
-#   abline(a = apoly[j,], b = bpolly[j,], col= "#E0E0E0")
-# }
-# abline(a=muForceSpMean, b=betaTraitxForceMean, col = "black")
-
-arrows(
-  mg_df_shrub[,"muSpMean"], # x mean
-  bfs_df_shrub[,"force25"], # y 25
-  mg_df_shrub[,"muSpMean"],
-  bfs_df_shrub[,"force75"],
-  length = 0, col= "#218380", lwd = 2
-)
-
-arrows(
-  mg_df_shrub[,"trait25"], # x mean
-  bfs_df_shrub[,"betaForceSpMean"], # y 25
-  mg_df_shrub[,"trait75"], # x mean
-  bfs_df_shrub[,"betaForceSpMean"],
-  length = 0, col = "#218380", lwd = 2
-)
-
-abline(lm(bfs_df_shrub$betaForceSpMean ~ mg_df_shrub$muSpMean), col = "#218380", lwd = 2, lty = 2)
-
-htFit <- lm(bfs_df_shrub$betaForceSpMean ~ mg_df_shrub$muSpMean)
-x_vals <- seq(0, 10, length.out = 200)
-
-lowerFit <- lm(bfs_df_shrub$force25 ~ mg_df_shrub$trait25)
-upperFit <- lm(bfs_df_shrub$force75 ~ mg_df_shrub$trait75)
-
-upperLine <- coef(upperFit)[1] + coef(upperFit)[2] * x_vals
-lowerLine <- coef(lowerFit)[1] + coef(lowerFit)[2] * x_vals
-
-# 4. Shade the area between the two lines using polygon()
-# rgb(..., alpha = 0.2) makes the fill semi-transparent
-polygon(c(x_vals, rev(x_vals)), 
-        c(lowerLine, rev(upperLine)), 
-        col = rgb(0.129, 0.514, 0.502, alpha = 0.25), 
-        border = NA)
-
-arrows(
-  mg_df_tree[,"muSpMean"], # x mean
-  bfs_df_tree[,"force25"], # y 25
-  mg_df_tree[,"muSpMean"],
-  bfs_df_tree[,"force75"],
-  length = 0, col= "#8f2d56", lwd = 2
-)
-
-arrows(
-  mg_df_tree[,"trait25"], # x mean
-  bfs_df_tree[,"betaForceSpMean"], # y 25
-  mg_df_tree[,"trait75"], # x mean
-  bfs_df_tree[,"betaForceSpMean"],
-  length = 0, col = "#8f2d56", lwd = 2
-)
-
-abline(lm(bfs_df_tree$betaForceSpMean ~ mg_df_tree$muSpMean), col = "#8f2d56", lwd = 2, lty = 2)
-
-lowerFit <- lm(bfs_df_tree$force25 ~ mg_df_tree$trait25)
-upperFit <- lm(bfs_df_tree$force75 ~ mg_df_tree$trait75)
-
-upperLine <- coef(upperFit)[1] + coef(upperFit)[2] * x_vals
-lowerLine <- coef(lowerFit)[1] + coef(lowerFit)[2] * x_vals
-
-# 4. Shade the area between the two lines using polygon()
-# rgb(..., alpha = 0.2) makes the fill semi-transparent
-polygon(c(x_vals, rev(x_vals)), 
-        c(lowerLine, rev(upperLine)), 
-        col = rgb(0.561, 0.176, 0.337, alpha = 0.25), 
-        border = NA)
-
-text(0.02, 9, "d)", cex = 2)
-
-#dev.off()
-######################################################
-betaChillSp <- data.frame(ModelFit$betaChillSp)
-betaChillSpMean <- colMeans(betaChillSp)
-bc_quan <- apply(betaChillSp, 2, quantile2575)
-
-bcs <- rbind(betaChillSpMean, bc_quan)
-bcs_t <- t(bcs)
-bcs_df <- data.frame(bcs_t)
-colnames(bcs_df)[colnames(bcs_df) == "X25."] <- "chill25"
-colnames(bcs_df)[colnames(bcs_df) == "X75."] <- "chill75"
-bcs_df$species <- specieslist
-
-muChillSp <- data.frame(ModelFit$muChillSp)
-muChillSpMean <- colMeans(muChillSp)
-a5 <- quantile(muChillSp$ModelFit.muChillSp, prob = c(0.25))
-a95 <- quantile(muChillSp$ModelFit.muChillSp, prob = c(0.75))
-apoly <- subset(muChillSp, ModelFit.muChillSp > a5 & ModelFit.muChillSp < a95)
-
-betaTraitxChill<- data.frame(ModelFit$betaTraitxChill)
-b5 <- quantile(betaTraitxChill$ModelFit.betaTraitxChill, prob = c(0.25))
-b95 <- quantile(betaTraitxChill$ModelFit.betaTraitxChill, prob = c(0.75))
-bpolly <- subset(betaTraitxChill, ModelFit.betaTraitxChill > b5 & ModelFit.betaTraitxChill < b95)
-betaTraitxChillMean <- colMeans(betaTraitxChill)
-
-mg_df_shrub <- mg_df[mg_df$species %in% shrubs, ]
-mg_df_tree <- mg_df[mg_df$species %in% trees, ]
-
-bcs_df_shrub <- bcs_df[bcs_df$species %in% shrubs, ]
-bcs_df_tree <- bcs_df[bcs_df$species %in% trees, ]
-
-#pdf("figures/cuetraitHundoe.pdf", height = 4, width = 5)
-#par(mar = c(5, 5, 2, 2), mfrow = c(1,1))
-plot( x= mg_df$muSpMean, 
-      y = bcs_df$betaChillSpMean, type="n", 
-      xlim = c(0.02, max(mg_df$trait75)), 
-      ylim = c(min(bcs_df$chill25), 10), 
-      ylab = "Species-level chilling slope", xlab = bquote('Leaf mass per area '~(g/cm^2)), cex.lab =2.25, cex.axis = 2) # blank plot with x range 
-# 3 columns, mean, quantile
-# min and max defined by quantiles
-#mtext(side = 3, text = "Chilling", adj = 0, cex = 1.5)
-# for(j in 1:length(apoly[,1])){
-#   abline(a = apoly[j,], b = bpolly[j,], col = "#E0E0E0")
-# }# for(j in 1:length(muChillSp[,1])){
-# #   abline(a = muChillSp[j,], b = betaTraitxChillMean, col=alpha("#73d2de", 0.085))
+# plot( x= mg_df$muSpMean, 
+#       y = bfs_df$betaForceSpMean, type="n", 
+#       xlim = c(0.02, max(mg_df$trait75)), 
+#       ylim = c(min(bfs_df$force25), 10), 
+#       ylab = "Species-level forcing slope", 
+#       xlab = bquote('Leaf mass per area '~(g/cm^2)), cex.lab = 2.25, cex.axis = 2) # blank plot with x range 
+# # 3 columns, mean, quantile
+# # min and max defined by quantiles
+# #mtext(side = 3, text = "Forcing", adj = 0, cex = 1.5)
+# # for(j in 1:length(apoly[,1])){
+# #   abline(a = apoly[j,], b = bpolly[j,], col= "#E0E0E0")
 # # }
-# abline(a=muChillSpMean, b=betaTraitxChillMean, col = "black")
-
-arrows(
-  mg_df_shrub[,"muSpMean"], # x mean
-  bcs_df_shrub[,"chill25"], # y 25
-  mg_df_shrub[,"muSpMean"],
-  bcs_df_shrub[,"chill75"],
-  length = 0, col= "#218380", lwd = 2
-)
-
-arrows(
-  mg_df_shrub[,"trait25"], # x mean
-  bcs_df_shrub[,"betaChillSpMean"], # y 25
-  mg_df_shrub[,"trait75"], # x mean
-  bcs_df_shrub[,"betaChillSpMean"],
-  length = 0, col = "#218380", lwd = 2
-)
-
-abline(lm(bfs_df_shrub$betaForceSpMean ~ mg_df_shrub$muSpMean), col = "#218380", lwd = 2, lty = 2)
-
-htFit <- lm(bfs_df_shrub$betaForceSpMean ~ mg_df_shrub$muSpMean)
-x_vals <- seq(0, 10, length.out = 200)
-
-lowerFit <- lm(bfs_df_shrub$force25 ~ mg_df_shrub$trait25)
-upperFit <- lm(bfs_df_shrub$force75 ~ mg_df_shrub$trait75)
-
-upperLine <- coef(upperFit)[1] + coef(upperFit)[2] * x_vals
-lowerLine <- coef(lowerFit)[1] + coef(lowerFit)[2] * x_vals
-
-# 4. Shade the area between the two lines using polygon()
-# rgb(..., alpha = 0.2) makes the fill semi-transparent
-polygon(c(x_vals, rev(x_vals)), 
-        c(lowerLine, rev(upperLine)), 
-        col = rgb(0.129, 0.514, 0.502, alpha = 0.25), 
-        border = NA)
-
-
-arrows(
-  mg_df_tree[,"muSpMean"], # x mean
-  bcs_df_tree[,"chill25"], # y 25
-  mg_df_tree[,"muSpMean"],
-  bcs_df_tree[,"chill75"],
-  length = 0, col= "#8f2d56", lwd = 2
-)
-
-arrows(
-  mg_df_tree[,"trait25"], # x mean
-  bcs_df_tree[,"betaChillSpMean"], # y 25
-  mg_df_tree[,"trait75"], # x mean
-  bcs_df_tree[,"betaChillSpMean"],
-  length = 0, col = "#8f2d56", lwd = 2
-)
-abline(lm(bfs_df_tree$betaForceSpMean ~ mg_df_tree$muSpMean), col = "#8f2d56", lwd = 2, lty = 2)
-
-lowerFit <- lm(bfs_df_tree$force25 ~ mg_df_tree$trait25)
-upperFit <- lm(bfs_df_tree$force75 ~ mg_df_tree$trait75)
-
-upperLine <- coef(upperFit)[1] + coef(upperFit)[2] * x_vals
-lowerLine <- coef(lowerFit)[1] + coef(lowerFit)[2] * x_vals
-
-# 4. Shade the area between the two lines using polygon()
-# rgb(..., alpha = 0.2) makes the fill semi-transparent
-polygon(c(x_vals, rev(x_vals)), 
-        c(lowerLine, rev(upperLine)), 
-        col = rgb(0.561, 0.176, 0.337, alpha = 0.25), 
-        border = NA)
-
-
-text(0.02, 9, "e)", cex = 2)
+# # abline(a=muForceSpMean, b=betaTraitxForceMean, col = "black")
+# 
+# arrows(
+#   mg_df_shrub[,"muSpMean"], # x mean
+#   bfs_df_shrub[,"force25"], # y 25
+#   mg_df_shrub[,"muSpMean"],
+#   bfs_df_shrub[,"force75"],
+#   length = 0, col= "#218380", lwd = 2
+# )
+# 
+# arrows(
+#   mg_df_shrub[,"trait25"], # x mean
+#   bfs_df_shrub[,"betaForceSpMean"], # y 25
+#   mg_df_shrub[,"trait75"], # x mean
+#   bfs_df_shrub[,"betaForceSpMean"],
+#   length = 0, col = "#218380", lwd = 2
+# )
+# 
+# # abline(lm(bfs_df_shrub$betaForceSpMean ~ mg_df_shrub$muSpMean), col = "#218380", lwd = 2, lty = 2)
+# # 
+# # htFit <- lm(bfs_df_shrub$betaForceSpMean ~ mg_df_shrub$muSpMean)
+# # x_vals <- seq(0, 10, length.out = 200)
+# # 
+# # lowerFit <- lm(bfs_df_shrub$force25 ~ mg_df_shrub$trait25)
+# # upperFit <- lm(bfs_df_shrub$force75 ~ mg_df_shrub$trait75)
+# # 
+# # upperLine <- coef(upperFit)[1] + coef(upperFit)[2] * x_vals
+# # lowerLine <- coef(lowerFit)[1] + coef(lowerFit)[2] * x_vals
+# # 
+# # # 4. Shade the area between the two lines using polygon()
+# # # rgb(..., alpha = 0.2) makes the fill semi-transparent
+# # polygon(c(x_vals, rev(x_vals)), 
+# #         c(lowerLine, rev(upperLine)), 
+# #         col = rgb(0.129, 0.514, 0.502, alpha = 0.25), 
+# #         border = NA)
+# 
+# arrows(
+#   mg_df_tree[,"muSpMean"], # x mean
+#   bfs_df_tree[,"force25"], # y 25
+#   mg_df_tree[,"muSpMean"],
+#   bfs_df_tree[,"force75"],
+#   length = 0, col= "#8f2d56", lwd = 2
+# )
+# 
+# arrows(
+#   mg_df_tree[,"trait25"], # x mean
+#   bfs_df_tree[,"betaForceSpMean"], # y 25
+#   mg_df_tree[,"trait75"], # x mean
+#   bfs_df_tree[,"betaForceSpMean"],
+#   length = 0, col = "#8f2d56", lwd = 2
+# )
+# 
+# # abline(lm(bfs_df_tree$betaForceSpMean ~ mg_df_tree$muSpMean), col = "#8f2d56", lwd = 2, lty = 2)
+# # 
+# # lowerFit <- lm(bfs_df_tree$force25 ~ mg_df_tree$trait25)
+# # upperFit <- lm(bfs_df_tree$force75 ~ mg_df_tree$trait75)
+# # 
+# # upperLine <- coef(upperFit)[1] + coef(upperFit)[2] * x_vals
+# # lowerLine <- coef(lowerFit)[1] + coef(lowerFit)[2] * x_vals
+# # 
+# # # 4. Shade the area between the two lines using polygon()
+# # # rgb(..., alpha = 0.2) makes the fill semi-transparent
+# # polygon(c(x_vals, rev(x_vals)), 
+# #         c(lowerLine, rev(upperLine)), 
+# #         col = rgb(0.561, 0.176, 0.337, alpha = 0.25), 
+# #         border = NA)
+# 
+# text(0.02, 9, "d)", cex = 2)
+# 
+# #dev.off()
+# ######################################################
+# betaChillSp <- data.frame(ModelFit$betaChillSp)
+# betaChillSpMean <- colMeans(betaChillSp)
+# bc_quan <- apply(betaChillSp, 2, quantile2575)
+# 
+# bcs <- rbind(betaChillSpMean, bc_quan)
+# bcs_t <- t(bcs)
+# bcs_df <- data.frame(bcs_t)
+# colnames(bcs_df)[colnames(bcs_df) == "X25."] <- "chill25"
+# colnames(bcs_df)[colnames(bcs_df) == "X75."] <- "chill75"
+# bcs_df$species <- specieslist
+# 
+# muChillSp <- data.frame(ModelFit$muChillSp)
+# muChillSpMean <- colMeans(muChillSp)
+# a5 <- quantile(muChillSp$ModelFit.muChillSp, prob = c(0.25))
+# a95 <- quantile(muChillSp$ModelFit.muChillSp, prob = c(0.75))
+# apoly <- subset(muChillSp, ModelFit.muChillSp > a5 & ModelFit.muChillSp < a95)
+# 
+# betaTraitxChill<- data.frame(ModelFit$betaTraitxChill)
+# b5 <- quantile(betaTraitxChill$ModelFit.betaTraitxChill, prob = c(0.25))
+# b95 <- quantile(betaTraitxChill$ModelFit.betaTraitxChill, prob = c(0.75))
+# bpolly <- subset(betaTraitxChill, ModelFit.betaTraitxChill > b5 & ModelFit.betaTraitxChill < b95)
+# betaTraitxChillMean <- colMeans(betaTraitxChill)
+# 
+# mg_df_shrub <- mg_df[mg_df$species %in% shrubs, ]
+# mg_df_tree <- mg_df[mg_df$species %in% trees, ]
+# 
+# bcs_df_shrub <- bcs_df[bcs_df$species %in% shrubs, ]
+# bcs_df_tree <- bcs_df[bcs_df$species %in% trees, ]
+# 
+# #pdf("figures/cuetraitHundoe.pdf", height = 4, width = 5)
+# #par(mar = c(5, 5, 2, 2), mfrow = c(1,1))
+# plot( x= mg_df$muSpMean, 
+#       y = bcs_df$betaChillSpMean, type="n", 
+#       xlim = c(0.02, max(mg_df$trait75)), 
+#       ylim = c(min(bcs_df$chill25), 10), 
+#       ylab = "Species-level chilling slope", xlab = bquote('Leaf mass per area '~(g/cm^2)), cex.lab =2.25, cex.axis = 2) # blank plot with x range 
+# # 3 columns, mean, quantile
+# # min and max defined by quantiles
+# #mtext(side = 3, text = "Chilling", adj = 0, cex = 1.5)
+# # for(j in 1:length(apoly[,1])){
+# #   abline(a = apoly[j,], b = bpolly[j,], col = "#E0E0E0")
+# # }# for(j in 1:length(muChillSp[,1])){
+# # #   abline(a = muChillSp[j,], b = betaTraitxChillMean, col=alpha("#73d2de", 0.085))
+# # # }
+# # abline(a=muChillSpMean, b=betaTraitxChillMean, col = "black")
+# 
+# arrows(
+#   mg_df_shrub[,"muSpMean"], # x mean
+#   bcs_df_shrub[,"chill25"], # y 25
+#   mg_df_shrub[,"muSpMean"],
+#   bcs_df_shrub[,"chill75"],
+#   length = 0, col= "#218380", lwd = 2
+# )
+# 
+# arrows(
+#   mg_df_shrub[,"trait25"], # x mean
+#   bcs_df_shrub[,"betaChillSpMean"], # y 25
+#   mg_df_shrub[,"trait75"], # x mean
+#   bcs_df_shrub[,"betaChillSpMean"],
+#   length = 0, col = "#218380", lwd = 2
+# )
+# 
+# # abline(lm(bfs_df_shrub$betaForceSpMean ~ mg_df_shrub$muSpMean), col = "#218380", lwd = 2, lty = 2)
+# # 
+# # htFit <- lm(bfs_df_shrub$betaForceSpMean ~ mg_df_shrub$muSpMean)
+# # x_vals <- seq(0, 10, length.out = 200)
+# # 
+# # lowerFit <- lm(bfs_df_shrub$force25 ~ mg_df_shrub$trait25)
+# # upperFit <- lm(bfs_df_shrub$force75 ~ mg_df_shrub$trait75)
+# # 
+# # upperLine <- coef(upperFit)[1] + coef(upperFit)[2] * x_vals
+# # lowerLine <- coef(lowerFit)[1] + coef(lowerFit)[2] * x_vals
+# # 
+# # # 4. Shade the area between the two lines using polygon()
+# # # rgb(..., alpha = 0.2) makes the fill semi-transparent
+# # polygon(c(x_vals, rev(x_vals)), 
+# #         c(lowerLine, rev(upperLine)), 
+# #         col = rgb(0.129, 0.514, 0.502, alpha = 0.25), 
+# #         border = NA)
+# 
+# 
+# arrows(
+#   mg_df_tree[,"muSpMean"], # x mean
+#   bcs_df_tree[,"chill25"], # y 25
+#   mg_df_tree[,"muSpMean"],
+#   bcs_df_tree[,"chill75"],
+#   length = 0, col= "#8f2d56", lwd = 2
+# )
+# 
+# arrows(
+#   mg_df_tree[,"trait25"], # x mean
+#   bcs_df_tree[,"betaChillSpMean"], # y 25
+#   mg_df_tree[,"trait75"], # x mean
+#   bcs_df_tree[,"betaChillSpMean"],
+#   length = 0, col = "#8f2d56", lwd = 2
+# )
+# # abline(lm(bfs_df_tree$betaForceSpMean ~ mg_df_tree$muSpMean), col = "#8f2d56", lwd = 2, lty = 2)
+# # 
+# # lowerFit <- lm(bps_df_tree$chill25 ~ mg_df_tree$trait25)
+# # upperFit <- lm(bps_df_tree$chill75 ~ mg_df_tree$trait75)
+# # 
+# # upperLine <- coef(upperFit)[1] + coef(upperFit)[2] * x_vals
+# # lowerLine <- coef(lowerFit)[1] + coef(lowerFit)[2] * x_vals
+# # 
+# # # 4. Shade the area between the two lines using polygon()
+# # # rgb(..., alpha = 0.2) makes the fill semi-transparent
+# # polygon(c(x_vals, rev(x_vals)), 
+# #         c(lowerLine, rev(upperLine)), 
+# #         col = rgb(0.561, 0.176, 0.337, alpha = 0.25), 
+# #         border = NA)
+# # 
+# 
+# text(0.02, 9, "e)", cex = 2)
 
 #######################################################################
 betaPhotoSp <- data.frame(ModelFit$betaPhotoSp)
@@ -1557,13 +1561,13 @@ plot( x= mg_df$muSpMean, y = bps_df$betaPhotoSpMean, type="n", xlim = c(0.02, ma
       xlab = bquote('Leaf mass per area '~(g/cm^2)),cex.lab = 2.25, cex.axis = 2) # blank plot with x range 
 
 #mtext(side = 3, text = "Photoperiod", adj = 0, cex = 1.5)
-for(j in 1:length(apoly[,1])){
-  abline(a = apoly[j,], b = bpolly[j,], col= "#E0E0E0")
-}
-# for(j in 1:length(muPhotoSp[,1])){
-#   abline(a = muPhotoSp[j,], b = betaTraitxPhotoMean, col=alpha("#73d2de", 0.085))
+# for(j in 1:length(apoly[,1])){
+#   abline(a = apoly[j,], b = bpolly[j,], col= "#E0E0E0")
 # }
-abline(a=muPhotoSpMean, b=betaTraitxPhotoMean, col = "black")
+# # for(j in 1:length(muPhotoSp[,1])){
+# #   abline(a = muPhotoSp[j,], b = betaTraitxPhotoMean, col=alpha("#73d2de", 0.085))
+# # }
+# abline(a=muPhotoSpMean, b=betaTraitxPhotoMean, col = "black")
 
 # 3 columns, mean, quantile
 # min and max defined by quantiles
@@ -1583,13 +1587,13 @@ arrows(
   length = 0, col = "#218380", lwd = 2
 )
 
-abline(lm(bfs_df_shrub$betaForceSpMean ~ mg_df_shrub$muSpMean), col = "#218380", lwd = 2, lty = 2)
+abline(lm(bps_df_shrub$betaPhotoSpMean ~ mg_df_shrub$muSpMean), col = "#218380", lwd = 2, lty = 2)
 
-htFit <- lm(bfs_df_shrub$betaForceSpMean ~ mg_df_shrub$muSpMean)
+htFit <- lm(bps_df_shrub$betaPhotoSpMean ~ mg_df_shrub$muSpMean)
 x_vals <- seq(0, 10, length.out = 200)
 
-lowerFit <- lm(bfs_df_shrub$force25 ~ mg_df_shrub$trait25)
-upperFit <- lm(bfs_df_shrub$force75 ~ mg_df_shrub$trait75)
+lowerFit <- lm(bps_df_shrub$photo25 ~ mg_df_shrub$trait25)
+upperFit <- lm(bps_df_shrub$photo75 ~ mg_df_shrub$trait75)
 
 upperLine <- coef(upperFit)[1] + coef(upperFit)[2] * x_vals
 lowerLine <- coef(lowerFit)[1] + coef(lowerFit)[2] * x_vals
@@ -1618,10 +1622,10 @@ arrows(
   length = 0, col = "#8f2d56", lwd = 2
 )
 
-abline(lm(bfs_df_tree$betaForceSpMean ~ mg_df_tree$muSpMean), col = "#8f2d56", lwd = 2, lty = 2)
+abline(lm(bps_df_tree$betaPhotoSpMean ~ mg_df_tree$muSpMean), col = "#8f2d56", lwd = 2, lty = 2)
 
-lowerFit <- lm(bfs_df_tree$force25 ~ mg_df_tree$trait25)
-upperFit <- lm(bfs_df_tree$force75 ~ mg_df_tree$trait75)
+lowerFit <- lm(bps_df_tree$photo25 ~ mg_df_tree$trait25)
+upperFit <- lm(bps_df_tree$photo75 ~ mg_df_tree$trait75)
 
 upperLine <- coef(upperFit)[1] + coef(upperFit)[2] * x_vals
 lowerLine <- coef(lowerFit)[1] + coef(lowerFit)[2] * x_vals
@@ -1634,7 +1638,7 @@ polygon(c(x_vals, rev(x_vals)),
         border = NA)
 
 
-text(0.02, 9, "f)", cex = 2)
+text(0.0215, 9, "d)", cex = 3)
 
 #########################################################################################################################
 # LNC
@@ -1690,201 +1694,201 @@ bfs_df_tree <- bfs_df[bfs_df$species %in% trees, ]
 
 #pdf("figures/cuetraitHundom.pdf", height = 4, width = 5)
 #par(mar = c(5, 5, 2, 2), mfrow = c(1,1))
-plot( x= mg_df$muSpMean, y = bfs_df$betaForceSpMean, type="n", xlim = c(2, max(mg_df$trait75)), ylim = c(min(bfs_df$force25), 10), 
-      ylab = "Species-level forcing slope", xlab = "Leaf nitrogen content (%)", cex.lab = 2.25, cex.axis = 2) # blank plot with x range 
-# 3 columns, mean, quantile
-# min and max defined by quantiles
-#mtext(side = 3, text = "Forcing", adj = 0, cex = 1.5)
-# for(j in 1:length(apoly[,1])){   
-#   abline(a = apoly[j,], b = bpolly[j,], col= "#E0E0E0") 
-# }
-# 
-# # for(j in 1:length(muForceSp[,1])){
-# #   abline(a = muForceSp[j,], b = betaTraitxForceMean, col=alpha("#73d2de", 0.085))
+# plot( x= mg_df$muSpMean, y = bfs_df$betaForceSpMean, type="n", xlim = c(2, max(mg_df$trait75)), ylim = c(min(bfs_df$force25), 10), 
+#       ylab = "Species-level forcing slope", xlab = "Leaf nitrogen content (%)", cex.lab = 2.25, cex.axis = 2) # blank plot with x range 
+# # 3 columns, mean, quantile
+# # min and max defined by quantiles
+# #mtext(side = 3, text = "Forcing", adj = 0, cex = 1.5)
+# # for(j in 1:length(apoly[,1])){   
+# #   abline(a = apoly[j,], b = bpolly[j,], col= "#E0E0E0") 
 # # }
-# abline(a=muForceSpMean, b=betaTraitxForceMean, col = "black")
-
-arrows(
-  mg_df_shrub[,"muSpMean"], # x mean
-  bfs_df_shrub[,"force25"], # y 25
-  mg_df_shrub[,"muSpMean"],
-  bfs_df_shrub[,"force75"],
-  length = 0, col= "#218380", lwd = 2
-)
-
-arrows(
-  mg_df_shrub[,"trait25"], # x mean
-  bfs_df_shrub[,"betaForceSpMean"], # y 25
-  mg_df_shrub[,"trait75"], # x mean
-  bfs_df_shrub[,"betaForceSpMean"],
-  length = 0, col = "#218380", lwd = 2
-)
-
-abline(lm(bfs_df_shrub$betaForceSpMean ~ mg_df_shrub$muSpMean), col = "#218380", lwd = 2, lty = 2)
-
-htFit <- lm(bfs_df_shrub$betaForceSpMean ~ mg_df_shrub$muSpMean)
-x_vals <- seq(0, 10, length.out = 200)
-
-lowerFit <- lm(bfs_df_shrub$force25 ~ mg_df_shrub$trait25)
-upperFit <- lm(bfs_df_shrub$force75 ~ mg_df_shrub$trait75)
-
-upperLine <- coef(upperFit)[1] + coef(upperFit)[2] * x_vals
-lowerLine <- coef(lowerFit)[1] + coef(lowerFit)[2] * x_vals
-
-# 4. Shade the area between the two lines using polygon()
-# rgb(..., alpha = 0.2) makes the fill semi-transparent
-polygon(c(x_vals, rev(x_vals)), 
-        c(lowerLine, rev(upperLine)), 
-        col = rgb(0.129, 0.514, 0.502, alpha = 0.25), 
-        border = NA)
-
-arrows(
-  mg_df_tree[,"muSpMean"], # x mean
-  bfs_df_tree[,"force25"], # y 25
-  mg_df_tree[,"muSpMean"],
-  bfs_df_tree[,"force75"],
-  length = 0, col= "#8f2d56", lwd = 2
-)
-
-arrows(
-  mg_df_tree[,"trait25"], # x mean
-  bfs_df_tree[,"betaForceSpMean"], # y 25
-  mg_df_tree[,"trait75"], # x mean
-  bfs_df_tree[,"betaForceSpMean"],
-  length = 0, col = "#8f2d56", lwd = 2
-)
-
-abline(lm(bfs_df_tree$betaForceSpMean ~ mg_df_tree$muSpMean), col = "#8f2d56", lwd = 2, lty = 2)
-
-lowerFit <- lm(bfs_df_tree$force25 ~ mg_df_tree$trait25)
-upperFit <- lm(bfs_df_tree$force75 ~ mg_df_tree$trait75)
-
-upperLine <- coef(upperFit)[1] + coef(upperFit)[2] * x_vals
-lowerLine <- coef(lowerFit)[1] + coef(lowerFit)[2] * x_vals
-
-# 4. Shade the area between the two lines using polygon()
-# rgb(..., alpha = 0.2) makes the fill semi-transparent
-polygon(c(x_vals, rev(x_vals)), 
-        c(lowerLine, rev(upperLine)), 
-        col = rgb(0.561, 0.176, 0.337, alpha = 0.25), 
-        border = NA)
-
-text(2, 9, "m)", cex = 2)
-
-###############################################################
-betaChillSp <- data.frame(ModelFit$betaChillSp)
-betaChillSpMean <- colMeans(betaChillSp)
-bc_quan <- apply(betaChillSp, 2, quantile2575)
-
-bcs <- rbind(betaChillSpMean, bc_quan)
-bcs_t <- t(bcs)
-bcs_df <- data.frame(bcs_t)
-colnames(bcs_df)[colnames(bcs_df) == "X25."] <- "chill25"
-colnames(bcs_df)[colnames(bcs_df) == "X75."] <- "chill75"
-bcs_df$species <- specieslist
-
-muChillSp <- data.frame(ModelFit$muChillSp)
-muChillSpMean <- colMeans(muChillSp)
-a5 <- quantile(muChillSp$ModelFit.muChillSp, prob = c(0.25))
-a95 <- quantile(muChillSp$ModelFit.muChillSp, prob = c(0.75))
-apoly <- subset(muChillSp, ModelFit.muChillSp > a5 & ModelFit.muChillSp < a95)
-
-betaTraitxChill<- data.frame(ModelFit$betaTraitxChill)
-b5 <- quantile(betaTraitxChill$ModelFit.betaTraitxChill, prob = c(0.25))
-b95 <- quantile(betaTraitxChill$ModelFit.betaTraitxChill, prob = c(0.75))
-bpolly <- subset(betaTraitxChill, ModelFit.betaTraitxChill > b5 & ModelFit.betaTraitxChill < b95)
-betaTraitxChillMean <- colMeans(betaTraitxChill)
-
-mg_df_shrub <- mg_df[mg_df$species %in% shrubs, ]
-mg_df_tree <- mg_df[mg_df$species %in% trees, ]
-
-bcs_df_shrub <- bcs_df[bcs_df$species %in% shrubs, ]
-bcs_df_tree <- bcs_df[bcs_df$species %in% trees, ]
-
-#pdf("figures/cuetraitHundon.pdf", height = 4, width = 5)
-#par(mar = c(5, 5, 2, 2), mfrow = c(1,1))
-plot( x= mg_df$muSpMean, y = bcs_df$betaChillSpMean, type="n", xlim = c(2, max(mg_df$trait75)), 
-      ylim = c(min(bcs_df$chill25), 10), ylab = "Species-level chilling slope", 
-      xlab = "Leaf nitrogen content (%)", cex.lab = 2.25, cex.axis = 2) # blank plot with x range 
-# 3 columns, mean, quantile
-# min and max defined by quantiles
-#mtext(side = 3, text = "Chilling", adj = 0, cex = 1.5)
-# for(j in 1:length(apoly[,1])){   
-#   abline(a = apoly[j,], b = bpolly[j,], col= "#E0E0E0") 
-# }
+# # 
+# # # for(j in 1:length(muForceSp[,1])){
+# # #   abline(a = muForceSp[j,], b = betaTraitxForceMean, col=alpha("#73d2de", 0.085))
+# # # }
+# # abline(a=muForceSpMean, b=betaTraitxForceMean, col = "black")
 # 
-# # for(j in 1:length(muChillSp[,1])){
-# #   abline(a = muChillSp[j,], b = betaTraitxChillMean, col=alpha("#73d2de", 0.085))
+# arrows(
+#   mg_df_shrub[,"muSpMean"], # x mean
+#   bfs_df_shrub[,"force25"], # y 25
+#   mg_df_shrub[,"muSpMean"],
+#   bfs_df_shrub[,"force75"],
+#   length = 0, col= "#218380", lwd = 2
+# )
+# 
+# arrows(
+#   mg_df_shrub[,"trait25"], # x mean
+#   bfs_df_shrub[,"betaForceSpMean"], # y 25
+#   mg_df_shrub[,"trait75"], # x mean
+#   bfs_df_shrub[,"betaForceSpMean"],
+#   length = 0, col = "#218380", lwd = 2
+# )
+# 
+# # abline(lm(bfs_df_shrub$betaForceSpMean ~ mg_df_shrub$muSpMean), col = "#218380", lwd = 2, lty = 2)
+# # 
+# # htFit <- lm(bfs_df_shrub$betaForceSpMean ~ mg_df_shrub$muSpMean)
+# # x_vals <- seq(0, 10, length.out = 200)
+# # 
+# # lowerFit <- lm(bfs_df_shrub$force25 ~ mg_df_shrub$trait25)
+# # upperFit <- lm(bfs_df_shrub$force75 ~ mg_df_shrub$trait75)
+# # 
+# # upperLine <- coef(upperFit)[1] + coef(upperFit)[2] * x_vals
+# # lowerLine <- coef(lowerFit)[1] + coef(lowerFit)[2] * x_vals
+# # 
+# # # 4. Shade the area between the two lines using polygon()
+# # # rgb(..., alpha = 0.2) makes the fill semi-transparent
+# # polygon(c(x_vals, rev(x_vals)), 
+# #         c(lowerLine, rev(upperLine)), 
+# #         col = rgb(0.129, 0.514, 0.502, alpha = 0.25), 
+# #         border = NA)
+# 
+# arrows(
+#   mg_df_tree[,"muSpMean"], # x mean
+#   bfs_df_tree[,"force25"], # y 25
+#   mg_df_tree[,"muSpMean"],
+#   bfs_df_tree[,"force75"],
+#   length = 0, col= "#8f2d56", lwd = 2
+# )
+# 
+# arrows(
+#   mg_df_tree[,"trait25"], # x mean
+#   bfs_df_tree[,"betaForceSpMean"], # y 25
+#   mg_df_tree[,"trait75"], # x mean
+#   bfs_df_tree[,"betaForceSpMean"],
+#   length = 0, col = "#8f2d56", lwd = 2
+# )
+# 
+# # abline(lm(bfs_df_tree$betaForceSpMean ~ mg_df_tree$muSpMean), col = "#8f2d56", lwd = 2, lty = 2)
+# # 
+# # lowerFit <- lm(bfs_df_tree$force25 ~ mg_df_tree$trait25)
+# # upperFit <- lm(bfs_df_tree$force75 ~ mg_df_tree$trait75)
+# # 
+# # upperLine <- coef(upperFit)[1] + coef(upperFit)[2] * x_vals
+# # lowerLine <- coef(lowerFit)[1] + coef(lowerFit)[2] * x_vals
+# # 
+# # # 4. Shade the area between the two lines using polygon()
+# # # rgb(..., alpha = 0.2) makes the fill semi-transparent
+# # polygon(c(x_vals, rev(x_vals)), 
+# #         c(lowerLine, rev(upperLine)), 
+# #         col = rgb(0.561, 0.176, 0.337, alpha = 0.25), 
+# #         border = NA)
+# 
+# text(2, 9, "m)", cex = 2)
+# 
+# ###############################################################
+# betaChillSp <- data.frame(ModelFit$betaChillSp)
+# betaChillSpMean <- colMeans(betaChillSp)
+# bc_quan <- apply(betaChillSp, 2, quantile2575)
+# 
+# bcs <- rbind(betaChillSpMean, bc_quan)
+# bcs_t <- t(bcs)
+# bcs_df <- data.frame(bcs_t)
+# colnames(bcs_df)[colnames(bcs_df) == "X25."] <- "chill25"
+# colnames(bcs_df)[colnames(bcs_df) == "X75."] <- "chill75"
+# bcs_df$species <- specieslist
+# 
+# muChillSp <- data.frame(ModelFit$muChillSp)
+# muChillSpMean <- colMeans(muChillSp)
+# a5 <- quantile(muChillSp$ModelFit.muChillSp, prob = c(0.25))
+# a95 <- quantile(muChillSp$ModelFit.muChillSp, prob = c(0.75))
+# apoly <- subset(muChillSp, ModelFit.muChillSp > a5 & ModelFit.muChillSp < a95)
+# 
+# betaTraitxChill<- data.frame(ModelFit$betaTraitxChill)
+# b5 <- quantile(betaTraitxChill$ModelFit.betaTraitxChill, prob = c(0.25))
+# b95 <- quantile(betaTraitxChill$ModelFit.betaTraitxChill, prob = c(0.75))
+# bpolly <- subset(betaTraitxChill, ModelFit.betaTraitxChill > b5 & ModelFit.betaTraitxChill < b95)
+# betaTraitxChillMean <- colMeans(betaTraitxChill)
+# 
+# mg_df_shrub <- mg_df[mg_df$species %in% shrubs, ]
+# mg_df_tree <- mg_df[mg_df$species %in% trees, ]
+# 
+# bcs_df_shrub <- bcs_df[bcs_df$species %in% shrubs, ]
+# bcs_df_tree <- bcs_df[bcs_df$species %in% trees, ]
+# 
+# #pdf("figures/cuetraitHundon.pdf", height = 4, width = 5)
+# #par(mar = c(5, 5, 2, 2), mfrow = c(1,1))
+# plot( x= mg_df$muSpMean, y = bcs_df$betaChillSpMean, type="n", xlim = c(2, max(mg_df$trait75)), 
+#       ylim = c(min(bcs_df$chill25), 10), ylab = "Species-level chilling slope", 
+#       xlab = "Leaf nitrogen content (%)", cex.lab = 2.25, cex.axis = 2) # blank plot with x range 
+# # 3 columns, mean, quantile
+# # min and max defined by quantiles
+# #mtext(side = 3, text = "Chilling", adj = 0, cex = 1.5)
+# # for(j in 1:length(apoly[,1])){   
+# #   abline(a = apoly[j,], b = bpolly[j,], col= "#E0E0E0") 
 # # }
-# abline(a=muChillSpMean, b=betaTraitxChillMean, col = "black")
-
-
-arrows(
-  mg_df_shrub[,"muSpMean"], # x mean
-  bcs_df_shrub[,"chill25"], # y 25
-  mg_df_shrub[,"muSpMean"],
-  bcs_df_shrub[,"chill75"],
-  length = 0, col= "#218380", lwd = 2
-)
-
-arrows(
-  mg_df_shrub[,"trait25"], # x mean
-  bcs_df_shrub[,"betaChillSpMean"], # y 25
-  mg_df_shrub[,"trait75"], # x mean
-  bcs_df_shrub[,"betaChillSpMean"],
-  length = 0, col = "#218380", lwd = 2
-)
-
-abline(lm(bfs_df_shrub$betaForceSpMean ~ mg_df_shrub$muSpMean), col = "#218380", lwd = 2, lty = 2)
-
-htFit <- lm(bfs_df_shrub$betaForceSpMean ~ mg_df_shrub$muSpMean)
-x_vals <- seq(0, 10, length.out = 200)
-
-lowerFit <- lm(bfs_df_shrub$force25 ~ mg_df_shrub$trait25)
-upperFit <- lm(bfs_df_shrub$force75 ~ mg_df_shrub$trait75)
-
-upperLine <- coef(upperFit)[1] + coef(upperFit)[2] * x_vals
-lowerLine <- coef(lowerFit)[1] + coef(lowerFit)[2] * x_vals
-
-# 4. Shade the area between the two lines using polygon()
-# rgb(..., alpha = 0.2) makes the fill semi-transparent
-polygon(c(x_vals, rev(x_vals)), 
-        c(lowerLine, rev(upperLine)), 
-        col = rgb(0.129, 0.514, 0.502, alpha = 0.25), 
-        border = NA)
-
-arrows(
-  mg_df_tree[,"muSpMean"], # x mean
-  bcs_df_tree[,"chill25"], # y 25
-  mg_df_tree[,"muSpMean"],
-  bcs_df_tree[,"chill75"],
-  length = 0, col= "#8f2d56", lwd = 2
-)
-
-arrows(
-  mg_df_tree[,"trait25"], # x mean
-  bcs_df_tree[,"betaChillSpMean"], # y 25
-  mg_df_tree[,"trait75"], # x mean
-  bcs_df_tree[,"betaChillSpMean"],
-  length = 0, col = "#8f2d56", lwd = 2
-)
-
-abline(lm(bfs_df_tree$betaForceSpMean ~ mg_df_tree$muSpMean), col = "#8f2d56", lwd = 2, lty = 2)
-
-lowerFit <- lm(bfs_df_tree$force25 ~ mg_df_tree$trait25)
-upperFit <- lm(bfs_df_tree$force75 ~ mg_df_tree$trait75)
-
-upperLine <- coef(upperFit)[1] + coef(upperFit)[2] * x_vals
-lowerLine <- coef(lowerFit)[1] + coef(lowerFit)[2] * x_vals
-
-# 4. Shade the area between the two lines using polygon()
-# rgb(..., alpha = 0.2) makes the fill semi-transparent
-polygon(c(x_vals, rev(x_vals)), 
-        c(lowerLine, rev(upperLine)), 
-        col = rgb(0.561, 0.176, 0.337, alpha = 0.25), 
-        border = NA)
-
-text(2, 9, "n)", cex = 2)
+# # 
+# # # for(j in 1:length(muChillSp[,1])){
+# # #   abline(a = muChillSp[j,], b = betaTraitxChillMean, col=alpha("#73d2de", 0.085))
+# # # }
+# # abline(a=muChillSpMean, b=betaTraitxChillMean, col = "black")
+# 
+# 
+# arrows(
+#   mg_df_shrub[,"muSpMean"], # x mean
+#   bcs_df_shrub[,"chill25"], # y 25
+#   mg_df_shrub[,"muSpMean"],
+#   bcs_df_shrub[,"chill75"],
+#   length = 0, col= "#218380", lwd = 2
+# )
+# 
+# arrows(
+#   mg_df_shrub[,"trait25"], # x mean
+#   bcs_df_shrub[,"betaChillSpMean"], # y 25
+#   mg_df_shrub[,"trait75"], # x mean
+#   bcs_df_shrub[,"betaChillSpMean"],
+#   length = 0, col = "#218380", lwd = 2
+# )
+# 
+# # abline(lm(bfs_df_shrub$betaForceSpMean ~ mg_df_shrub$muSpMean), col = "#218380", lwd = 2, lty = 2)
+# # 
+# # htFit <- lm(bfs_df_shrub$betaForceSpMean ~ mg_df_shrub$muSpMean)
+# # x_vals <- seq(0, 10, length.out = 200)
+# # 
+# # lowerFit <- lm(bfs_df_shrub$force25 ~ mg_df_shrub$trait25)
+# # upperFit <- lm(bfs_df_shrub$force75 ~ mg_df_shrub$trait75)
+# # 
+# # upperLine <- coef(upperFit)[1] + coef(upperFit)[2] * x_vals
+# # lowerLine <- coef(lowerFit)[1] + coef(lowerFit)[2] * x_vals
+# # 
+# # # 4. Shade the area between the two lines using polygon()
+# # # rgb(..., alpha = 0.2) makes the fill semi-transparent
+# # polygon(c(x_vals, rev(x_vals)), 
+# #         c(lowerLine, rev(upperLine)), 
+# #         col = rgb(0.129, 0.514, 0.502, alpha = 0.25), 
+# #         border = NA)
+# 
+# arrows(
+#   mg_df_tree[,"muSpMean"], # x mean
+#   bcs_df_tree[,"chill25"], # y 25
+#   mg_df_tree[,"muSpMean"],
+#   bcs_df_tree[,"chill75"],
+#   length = 0, col= "#8f2d56", lwd = 2
+# )
+# 
+# arrows(
+#   mg_df_tree[,"trait25"], # x mean
+#   bcs_df_tree[,"betaChillSpMean"], # y 25
+#   mg_df_tree[,"trait75"], # x mean
+#   bcs_df_tree[,"betaChillSpMean"],
+#   length = 0, col = "#8f2d56", lwd = 2
+# )
+# 
+# # abline(lm(bfs_df_tree$betaForceSpMean ~ mg_df_tree$muSpMean), col = "#8f2d56", lwd = 2, lty = 2)
+# # 
+# # lowerFit <- lm(bfs_df_tree$force25 ~ mg_df_tree$trait25)
+# # upperFit <- lm(bfs_df_tree$force75 ~ mg_df_tree$trait75)
+# # 
+# # upperLine <- coef(upperFit)[1] + coef(upperFit)[2] * x_vals
+# # lowerLine <- coef(lowerFit)[1] + coef(lowerFit)[2] * x_vals
+# # 
+# # # 4. Shade the area between the two lines using polygon()
+# # # rgb(..., alpha = 0.2) makes the fill semi-transparent
+# # polygon(c(x_vals, rev(x_vals)), 
+# #         c(lowerLine, rev(upperLine)), 
+# #         col = rgb(0.561, 0.176, 0.337, alpha = 0.25), 
+# #         border = NA)
+# 
+# text(2, 9, "n)", cex = 2)
 
 ###############################################################
 betaPhotoSp <- data.frame(ModelFit$betaPhotoSp)
@@ -1922,15 +1926,15 @@ plot( x= mg_df$muSpMean, y = bps_df$betaPhotoSpMean, type="n", xlim = c(2, max(m
 # 3 columns, mean, quantile
 # min and max defined by quantiles
 #mtext(side = 3, text = "Photoperiod", adj = 0, cex = 1.25)
-for(j in 1:length(apoly[,1])){   
-  abline(a = apoly[j,], b = bpolly[j,], col = "#E0E0E0") 
-}
-
-# for(j in 1:length(muPhotoSp[,1])){
-#   abline(a = muPhotoSp[j,], b = betaTraitxPhotoMean, col=alpha("#73d2de", 0.085))
+# for(j in 1:length(apoly[,1])){   
+#   abline(a = apoly[j,], b = bpolly[j,], col = "#E0E0E0") 
 # }
-abline(a=muPhotoSpMean, b=betaTraitxPhotoMean, col = "black")
-
+# 
+# # for(j in 1:length(muPhotoSp[,1])){
+# #   abline(a = muPhotoSp[j,], b = betaTraitxPhotoMean, col=alpha("#73d2de", 0.085))
+# # }
+# abline(a=muPhotoSpMean, b=betaTraitxPhotoMean, col = "black")
+# 
 
 arrows(
   mg_df_shrub[,"muSpMean"], # x mean
@@ -1948,13 +1952,13 @@ arrows(
   length = 0, col = "#218380", lwd = 2
 )
 
-abline(lm(bfs_df_shrub$betaForceSpMean ~ mg_df_shrub$muSpMean), col = "#218380", lwd = 2, lty = 2)
+abline(lm(bps_df_shrub$betaPhotoSpMean ~ mg_df_shrub$muSpMean), col = "#218380", lwd = 2, lty = 2)
 
-htFit <- lm(bfs_df_shrub$betaForceSpMean ~ mg_df_shrub$muSpMean)
+htFit <- lm(bps_df_shrub$betaPhotoSpMean ~ mg_df_shrub$muSpMean)
 x_vals <- seq(0, 10, length.out = 200)
 
-lowerFit <- lm(bfs_df_shrub$force25 ~ mg_df_shrub$trait25)
-upperFit <- lm(bfs_df_shrub$force75 ~ mg_df_shrub$trait75)
+lowerFit <- lm(bps_df_shrub$photo25 ~ mg_df_shrub$trait25)
+upperFit <- lm(bps_df_shrub$photo75 ~ mg_df_shrub$trait75)
 
 upperLine <- coef(upperFit)[1] + coef(upperFit)[2] * x_vals
 lowerLine <- coef(lowerFit)[1] + coef(lowerFit)[2] * x_vals
@@ -1983,10 +1987,10 @@ arrows(
   length = 0, col = "#8f2d56", lwd = 2
 )
 
-abline(lm(bfs_df_tree$betaForceSpMean ~ mg_df_tree$muSpMean), col = "#8f2d56", lwd = 2, lty = 2)
+abline(lm(bps_df_tree$betaPhotoSpMean ~ mg_df_tree$muSpMean), col = "#8f2d56", lwd = 2, lty = 2)
 
-lowerFit <- lm(bfs_df_tree$force25 ~ mg_df_tree$trait25)
-upperFit <- lm(bfs_df_tree$force75 ~ mg_df_tree$trait75)
+lowerFit <- lm(bps_df_tree$photo25 ~ mg_df_tree$trait25)
+upperFit <- lm(bps_df_tree$photo75 ~ mg_df_tree$trait75)
 
 upperLine <- coef(upperFit)[1] + coef(upperFit)[2] * x_vals
 lowerLine <- coef(lowerFit)[1] + coef(lowerFit)[2] * x_vals
@@ -1998,7 +2002,23 @@ polygon(c(x_vals, rev(x_vals)),
         col = rgb(0.561, 0.176, 0.337, alpha = 0.25), 
         border = NA)
 
-text(2,9, "o)", cex = 2)
+text(2.25,9, "e)", cex = 3)
 # my.label <- paste("o", ".", sep="")
 # put.fig.letter(label=my.label, location= "topleft", font=2)
+
+legend(
+  x = 8,
+  y = 13,
+  inset = c(-0.3, 0),
+  legend = c("Tree", "Shrub"),
+  col = c("#8f2d56", "#218380"),
+  pch = 16,
+  pt.cex = 5,
+  cex = 3,
+  bty = "n",
+  xpd = NA
+)
+
 dev.off()
+
+layout(1)
