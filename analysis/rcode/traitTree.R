@@ -98,13 +98,40 @@ names(y)=dataPhy$phy$tip.label
 names(z)=dataPhy$phy$tip.label
 names(w)=dataPhy$phy$tip.label
 
-slope <- contMap(tree, y, plot = T)
+
+n <- Ntip(tree)
+
+group_cols <- c(
+  "shrub" = "cyan4",
+  "tree" = "maroon"
+)
+
+tip_group <- spInfo$type[
+  match(tree$tip.label, spInfo$species.name)
+]
+
+tip_cols <- group_cols[as.character(tip_group)]
+
+transect_cols <- c(
+  "east" = "purple4",
+  "west" = "goldenrod",
+  "east/west" = "coral"
+)
+
+tip_group2 <- spInfo$transect[
+  match(tree$tip.label, spInfo$species.name)
+]
+
+tip_cols2 <- transect_cols[as.character(tip_group2)]
+
+slope <- contMap(tree, w, plot = T)
 slopeCol <- setMap(slope, colors=c("cyan","purple4","red"))
 h<-max(nodeHeights(slopeCol$tree))
 
-pdf("analysis/figures/phyloIntColor_height.pdf", height = 9, width = 7)
-plot(slopeCol,legend = F, lwd=3, ylim=c(1-0.09*(Ntip(slopeCol$tree)),Ntip(slopeCol$tree)), offset = 1.5)
-add.color.bar(60, slopeCol$cols, title = "Height (m)", subtitle="", digits = 1,lims = c(0,20),  prompt = F,x=0.2*h, y = -2)
+pdf("analysis/figures/phyloIntColor_Photoperiod.pdf", height = 9, width = 7)
+plot(slopeCol,legend = F, lwd=3, ylim=c(1-0.09*(Ntip(slopeCol$tree)),Ntip(slopeCol$tree)), offset = 2.75)
+add.color.bar(60, slopeCol$cols, subtitle = "Photoperiod response (z-scored hours per day)", 
+              title="", digits = 1,lims = c(-10,2),  prompt = F,x=0.2*h, y = -2)
 
 pp <- get("last_plot.phylo", envir = ape::.PlotPhyloEnv)
 
@@ -114,41 +141,45 @@ n <- Ntip(tree)
 points(
   x = pp$xx[1:n] + 5,
   y = pp$yy[1:n],
-  pch = 16,
+  pch = 21,
+  col = tip_cols2,
+  cex = 1.5,
+  lwd = 3
+)
+
+points(
+  x = pp$xx[1:n] + 10,
+  y = pp$yy[1:n],
+  pch = 21,
   col = tip_cols,
-  cex = 1.5
+  cex = 1.5,
+  lwd = 3
 )
 
 legend(
   x = 150,
-  y = 0.05,
- # legend = names(group_cols),
+  y = 0.6,
+  # legend = names(group_cols),
   legend = c("Tree","Shrub"),
   col = group_cols,
   pch = 16,
   pt.cex = 1.5,
   bty = "n",
-  horiz = TRUE
+  horiz = F
 )
-dev.off()
 
+legend(
+  x = 120,
+  y = 0.8,
+  # legend = names(group_cols),
+  legend = c("Eastern", "Western", "Both"),
+  col = transect_cols,
+  pch = 16, 
+  pt.cex = 1.5,
+  bty = "n",
+  horiz = F
+)
 
-slope <- contMap(tree, x, plot = T)
-slopeCol <- setMap(slope, colors=c("cyan","purple4","red"))
-h<-max(nodeHeights(slopeCol$tree))
-
-pdf("analysis/figures/phyloIntColor_Chilling.pdf", height = 9, width = 7)
-plot(slopeCol,legend = F, lwd=3, ylim=c(1-0.09*(Ntip(slopeCol$tree)),Ntip(slopeCol$tree)))
-add.color.bar(60, slopeCol$cols, subtitle = "Chill response (z-scored chill portions per day)", title="", digits = 1,lims = c(-30,5),  prompt = F,x=0.2*h, y = -2)
-dev.off()
-
-slope <- contMap(tree, z, plot = T)
-slopeCol <- setMap(slope, colors=c("cyan","purple4","red"))
-h<-max(nodeHeights(slopeCol$tree))
-
-pdf("analysis/figures/phyloIntColor_Forcing.pdf", height = 9, width = 7)
-plot(slopeCol,legend = F, lwd=3, ylim=c(1-0.09*(Ntip(slopeCol$tree)),Ntip(slopeCol$tree)))
-add.color.bar(60, slopeCol$cols, subtitle = "Forcing response (z-scored forcing per day)", title="", digits = 1,lims = c(-30,5),  prompt = F,x=0.2*h, y = -2)
 dev.off()
 
 
@@ -156,8 +187,8 @@ dev.off()
 # adding circles to the tips to show when tree vs shrub
 
 group_cols <- c(
-  "tree" = "cyan4",
-  "shrub" = "maroon"
+  "shrub" = "cyan4",
+  "tree" = "maroon"
 )
 
 tip_group <- spInfo$type[
