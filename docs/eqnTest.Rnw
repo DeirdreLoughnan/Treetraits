@@ -1,0 +1,53 @@
+\documentclass{article}
+
+% required 
+\usepackage[hyphens]{url} % this wraps my URL versus letting it spill across the page, a bad habit LaTeX has
+
+\usepackage{Sweave}
+\usepackage{graphicx}
+\usepackage{natbib}
+\usepackage{amsmath}
+\usepackage{textcomp}
+\usepackage{float}
+\usepackage[utf8]{inputenc} % allow funny letters in citations 
+\usepackage[nottoc]{tocbibind} %should add References to the table of contents?
+\usepackage{amsmath} % making nice equations  
+\usepackage{listings} % add in stan code
+\usepackage{xcolor}
+\usepackage{capt-of}%allows me to set a caption for code in appendix 
+\usepackage[export]{adjustbox} % adding a box around a map
+\usepackage{lineno}
+\linenumbers
+
+\begin{document}
+
+\begin{align}
+  Y_{\text{trait}_{i,j}} \sim \emph{Normal}(\mu_{i,j}, \sigma_{\text{m}}^2)
+\end{align}
+
+\begin{align}
+  \mu_{i,j} = \alpha_{\text{grand trait}} + \alpha_{\text{trait}_j} + \beta_\text{transect} \times transect + \\
+  \beta_{\text{latitude}} \times latitude + \beta_{\text{transect} \cdot \text{latitude}} \times (transect \cdot latitude)\nonumber
+\end{align}
+\begin{align}
+  \boldsymbol{\alpha_{\text{trait}}} 
+  \begin{bmatrix}
+ \alpha_{\text{trait}_1}\\
+ \alpha_{\text{trait}_2} \\ 
+ \ldots \\
+ \alpha_{\text{trait}_n}
+ \end{bmatrix}
+  % \boldsymbol{\alpha_{\text{trait}}} = \{\alpha_{\text{trait}_1}, ..., \alpha_{\text{trait}_n}\}^T 
+  \text{ such that }  \boldsymbol{\alpha_{\text{trait}}} \sim \emph{Normal}(0, \sigma_{\text{trait}}^2) \nonumber
+\end{align}
+
+We included transect as a dummy variable (0/1) and latitude as a continuous variable and modeled traits in their original units, with the exception of leaf mass per area which was rescaled by 100 and wood specific density which was rescaled by 10 for numeric stability. Our model also included partial pooling for species---which controls for uneven sampling and trait variability. These species-level estimates are then predictors for each cue ($\beta_{\text{chilling,j}}$, $\beta_{\text{forcing,j}}$, $\beta_{\text{photoperiod,j}}$).\\
+
+\begin{align} 
+  \beta_{\text{chilling}_j}= \alpha_{\text{chilling},j} + \beta_{\text{trait.chilling}} \times \alpha_{\text{trait},j} \\
+  \beta_{\text{forcing}_j}= \alpha_{\text{forcing},j} + \beta_{\text{trait.forcing}} \times \alpha_{\text{trait},j} \nonumber \\
+  \beta_{\text{photoperiod}_j}= \alpha_{\text{photoperiod},j} + \beta_{\text{trait.photoperiod}} \times \alpha_{\text{trait},j} \nonumber
+\end{align}
+
+
+\end{document}

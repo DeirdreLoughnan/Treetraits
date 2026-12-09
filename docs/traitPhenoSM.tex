@@ -1,0 +1,520 @@
+\documentclass{article}
+
+% required 
+\usepackage[hyphens]{url} % this wraps my URL versus letting it spill across the page, a bad habit LaTeX has
+
+\usepackage{Sweave}
+\usepackage{graphicx}
+\usepackage{natbib}
+\usepackage{amsmath}
+\usepackage{textcomp}
+\usepackage{float}
+\usepackage[utf8]{inputenc} % allow funny letters in citations 
+\usepackage[nottoc]{tocbibind} %should add References to the table of contents?
+\usepackage{amsmath} % making nice equations 
+\usepackage{listings} % add in stan code
+\usepackage{xcolor}
+\usepackage{capt-of}%allows me to set a caption for code in appendix 
+\usepackage[export]{adjustbox} % adding a box around a map
+\usepackage{lineno}
+\linenumbers
+% recommended! Uncomment the below line and change the path for your computer!
+% \SweaveOpts{prefix.string=/Users/Lizzie/Documents/git/teaching/demoSweave/Fig.s/demoFig, eps=FALSE} 
+%put your Fig.s in one place! Also, note that here 'Fig.s' is the folder and 'demoFig' is what each 
+% Fig. produced will be titled plus its number or label (e.g., demoFig-nqpbetter.pdf')
+% make your captioning look better
+\usepackage[small]{caption}
+
+\usepackage{xr-hyper} %refer to Fig.s in another document
+
+\externaldocument{traitPheno} 
+
+\setlength{\captionmargin}{30pt}
+\setlength{\abovecaptionskip}{0pt}
+\setlength{\belowcaptionskip}{10pt}
+
+% optional: muck with spacing
+\topmargin -1.5cm        
+\oddsidemargin 0.5cm   
+\evensidemargin 0.5cm  % same as oddsidemargin but for left-hand pages
+\textwidth 15.59cm
+\textheight 21.94cm 
+% \renewcommand{\baselinestretch}{1.5} % 1.5 lines between lines
+\parindent 0pt		  % sets leading space for paragraphs
+% optional: cute, fancy headers
+
+\begin{document}
+
+%\renewcommand{\refname}{\CHead{}}%not sure what this was supposed to do 
+\renewcommand{\bibname}{References}%names reference list 
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+
+\input{traitPhenoSM-concordance} % For RStudio hiccups
+
+\title{Supplementary Material: Traits predict forest phenological responses to photoperiod more than temperature} 
+\date{}
+\author{Deirdre Loughnan$^1$, Faith A M Jones$^1,^2$, and E M Wolkovich$^1$}
+\maketitle 
+
+% \section*{Figures}
+% \begin{figure}[ht]
+%  \centering
+%  \includegraphics[width=.75\textwidth]{..//analysis/figures/phenoTraitMapNAm.pdf}
+% \caption{We measured leaf and structural traits in eight temperate deciduous forests, spanning four eastern communities shown in blue and four western communities shown in yellow, across a latitudinal gradients of 4-6$^{\circ}$. The branch clippings used in our two growth chamber experiments were taken from the most northern and most southern populations in each transect, as represented by the circles.}
+% \label{fig:map}
+% \end{figure}
+
+\begin{figure}[ht]\centering\hfill
+ \centering
+ \includegraphics[width=1 \textwidth]{..//analysis/figures/dotShrubTreeHtCNHundo.pdf}
+\caption{We found the estimated day of budburst differed between our full model (intercept plus cues, depicted as triangles for high cues and as circles for low cues), versus the intercepts only model (without cues, shown as squares). Species are ordered in increasing budburst dates for both the (a, c) eastern (b, d) and western populations, and in general span from early budbursting shrubs shown in red, to late budbursting trees shown in blue. (a, b) For traits such as height we found distinct partitioning of budburst across shrub and tree species, but this was not the case for all traits, (c, d)  with the ranked order of species in our model of leaf nitrogen content exhibiting a highly mixed budburst order for our shrub and tree species. }
+\label{fig:bbShrubTree}
+\end{figure}
+\newpage
+\clearpage
+
+\begin{figure}[ht]\centering\hfill
+ \centering
+ \includegraphics[width=1 \textwidth]{..//analysis/figures/cuetraitLat_treeShrub.pdf}
+\caption{Of the four traits with strong relationships with species photoperiod responses (a,b,d, and e), we found consistent trends in the directionality of these relationship for both trees and shrubs, but differences in their overall strength. Here tree species are shown in red and shrub species in blue. Each cross represents the 50\% uncertainty interval of the model estimates of a species trait value and estimated responses to cues. The blue dashed lines depict the linear relationship between shrub traits and estimated photoperiod responses, with the bands depicting the 90\% uncertainty interval, while the red dashed lines and bands depict the linear relationship between tree traits and estimated photoperiod responses and the 90\% uncertainty interval, respectively.}
+\label{fig:cueTraitShrubTree}
+\end{figure}
+\newpage
+\clearpage
+
+\begin{figure}[ht]\centering\hfill
+ \centering
+ \includegraphics[width=1 \textwidth]{..//analysis/figures/phyloIntColor_Photoperiod.pdf}
+\caption{Phylogeny.}
+\label{fig:phylo}
+\end{figure}
+\newpage
+\clearpage
+
+
+\begin{table}[ht!]
+\centering
+\caption{List of species names and abbreviations, as well as the transect in which each species was sampled from and plant architecure.} 
+\label{tabSp}
+\begin{tabular}{lrrrrr}
+  \hline
+Species & Spp. abbreviation & Transect & Plant architecture \\ 
+  \hline
+\emph{Acer glabrum} & acegla & Western & Tree \\ 
+  \emph{Acer pensylvanicum} & acepen & Eastern & Tree  \\ 
+  \emph{Acer rubrum} & acerub & Eastern & Tree \\ 
+  \emph{Acer saccharum} & acesac & Eastern & Tree  \\ 
+  \emph{Alnus incana} & alninc & Eastern and Western & Shrub \\ 
+  \emph{Alnus viridis} & alnvir & Western & Shrub \\ 
+  \emph{Amelanchier alnifolia} & amealn & Western & Shrub \\ 
+  \emph{Aronia melanocarpa} & aromel & Eastern & Shrub  \\ 
+  \emph{Betula alleghaniensis} & betall & Eastern & Tree  \\ 
+  \emph{Betula lenta} & betlen & Eastern & Tree \\ 
+  \emph{Betula papyrifera} & betpap & Eastern & Tree \\ 
+  \emph{Betula papyrifera} & betpap & Eastern and Western & Tree  \\ 
+  \emph{Corylus cornuta} & corcor & Eastern & Shrub  \\ 
+  \emph{Cornus stolonifera} & corsto & Western & Shrub \\ 
+  \emph{Fagus grandifolia} & faggra & Eastern & Tree  \\ 
+  \emph{Fraxinus nigra} & franig  & Eastern & Tree  \\ 
+  \emph{Hamamelis virginiana} & hamvir &  Eastern & Shrub   \\ 
+  \emph{Ilex mucronata} & ilemuc &  Eastern & Shrub   \\ 
+  \emph{Kalmia angustifolia} & kalang &  Eastern & Shrub   \\ 
+  \emph{Lonicera canadensis} & loncan &  Eastern & Shrub  \\ 
+  \emph{Lonicera involucrata} & loninv & Western & Shrub \\ 
+  \emph{Lyonia ligustrina} & lyolig &  Eastern & Shrub   \\ 
+  \emph{Menziesia ferruginea} & menfer & Western & Shrub \\ 
+  \emph{Nyssa sylvatica} & nyssyl &  Eastern & Tree   \\ 
+  \emph{Populus balsamifera} & popbal & Western & Tree \\ 
+  \emph{Populus grandidentata} & popgra & Eastern & Tree  \\ 
+  \emph{Populus tremuloides} & poptre & Eastern and Western & Tree \\ 
+  \emph{Prunus pensylvanica} & prupen & Eastern & Tree  \\ 
+  \emph{Quercus alba} & quealb & Eastern & Tree  \\ 
+  \emph{Quercus rubra} & querub & Eastern & Tree  \\ 
+  \emph{Quercus velutina} & quevel & Eastern & Tree  \\ 
+  \emph{Rhamnus frangula} & rhafran &  Eastern & Shrub   \\ 
+  \emph{Rhododendron albiflorum} & rhoalb & Western & Shrub  \\ 
+  \emph{Rhododendron prinophyllum} & rhopri &  Eastern & Shrub   \\ 
+  \emph{Ribes lacustre} & riblac & Western & Shrub \\ 
+  \emph{Rubus parviflorus} & rubpar & Western & Shrub \\ 
+  \emph{Sambucus racemosa} & samrac & Western & Shrub  \\ 
+  \emph{Shepherdia canadensis} & shecan & Western & Shrub \\ 
+  \emph{Sorbus scopulina} & sorsco & Western & Shrub \\ 
+  \emph{Spiraea alba} & spialb & Western & Shrub  \\ 
+  \emph{Spiraea betulifolia} & spibet & Western & Shrub \\ 
+  \emph{Spiraea pyramidata} & spipyr & Western & Shrub \\ 
+  \emph{Symphoricarpos albus} & symalb & Western & Shrub \\ 
+  \emph{Vaccinium membranaceum} & vacmem & Western & Shrub \\ 
+  \emph{Vaccinium myrtilloides} & vacmyr &  Eastern & Shrub   \\ 
+  \emph{Viburnum cassinoides} & vibcas &  Eastern & Shrub   \\ 
+  \emph{Viburnum edule} & vibedu & Western & Shrub \\ 
+  \emph{Viburnum lantanoides} & viblan &  Eastern & Shrub   \\ 
+  \end{tabular}
+\end{table}
+\newpage
+
+
+\begin{table}[ht!]
+\centering
+\caption{We obtained the temperature data we used to calculate field chilling from the nearest weather station to each site. Temperature data for the fall of 2019 and winter 2020 was obtained from the Government of Canada's Environmental and natural resources' historical data, using the Hope Slide weather station for our E.C. Manning park samples and the Smithers airport weather station for our Smithers samples \citep{ENRCan}. For our eastern samples, weather data for the fall of 2014 and winter 2015 was obtained from weather stations at Harvard Forest \citep{climHF} and in the Government of Canada's Environmental and natural resources' historical data from the St. Hippolyte weather station \citep{ENRCan}. Listed below are the total chill portions that include both field and experimental chilling. Chill portions were calculated using the Dynamic Model in the chillR package \citep[v. 0.73.1,][]{Luedeling2020}. }
+\label{tabChill}
+\begin{tabular}{llrrr}
+  \hline
+Site & Chilling treatment & Chill portions \\ 
+  \hline
+Harvard forest & Field chilling & 56.62 \\ 
+  Harvard forest & Field chilling + 30 d at 4$^\circ$C & 94.06 \\ 
+  St. Hippoltye & Field chilling & 44.63 \\ 
+  St. Hippoltye & Field chilling + 30 d at 4$^\circ$C & 82.06 \\ 
+  Smithers & Field chilling + 21 d at 4$^\circ$C & 54.95 \\ 
+  Smithers & Field chilling + 56 d at 4$^\circ$C & 74.67 \\ 
+  Manning park & Field chilling + 21 d at 4$^\circ$C & 55.09 \\ 
+  Manning park & Field chilling + 56 d at 4$^\circ$C & 75.33 \\ 
+  \end{tabular}
+\end{table}
+
+\newpage
+\clearpage
+\begin{table}[ht!]
+\centering
+ \caption{Summary output from a joint Bayesian model of height and budburst phenology in which species are partially pooled. The model includes environmental cues as $z$-scored continuous variables, allowing comparisons to be made across cues.} 
+\label{tabHt}
+\begin{tabular}{rrrrrr}
+  \hline
+ & Mean & 5\% & 25\% & 75\% & 95\% \\ 
+  \hline
+Transect & 7.58 & -1.08 & 4.05 & 11.08 & 16.16 \\ 
+  Latitude & 0.05 & -0.03 & 0.02 & 0.08 & 0.12 \\ 
+  Transect x latitude & -0.20 & -0.39 & -0.28 & -0.12 & -0.01 \\ 
+  Forcing & -10.31 & -12.59 & -11.09 & -9.41 & -8.35 \\ 
+  Chilling & -13.44 & -17.22 & -14.81 & -11.99 & -9.89 \\ 
+  Photoperiod & -2.54 & -4.03 & -3.20 & -1.94 & -0.81 \\ 
+  Trait x forcing & 0.28 & -0.07 & 0.14 & 0.42 & 0.61 \\ 
+  Trait x chilling & 0.25 & -0.46 & -0.04 & 0.54 & 0.96 \\ 
+  Trait x photoperiod & -0.34 & -0.52 & -0.41 & -0.27 & -0.16 \\ 
+  \end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{ Summary output from a joint Bayesian model of diameter and budburst phenology in which species are partially pooled. The model includes environmental cues as $z$-scored continuous variables, allowing comparisons to be made across cues} 
+\label{tabDBH}
+\begin{tabular}{rrrrrr}
+  \hline
+ & Mean & 5\% & 25\% & 75\% & 95\% \\ 
+  \hline
+Transect & -24.13 & -42.56 & -31.70 & -16.66 & -5.88 \\ 
+  Latitude & 0.16 & 0.00 & 0.09 & 0.22 & 0.31 \\ 
+  Transect x latitude & 0.52 & 0.11 & 0.35 & 0.68 & 0.92 \\ 
+  Forcing & -9.14 & -11.41 & -10.07 & -8.30 & -6.53 \\ 
+  Chilling & -12.52 & -16.21 & -14.03 & -11.12 & -8.55 \\ 
+  Photoperiod & -3.79 & -5.68 & -4.46 & -3.08 & -2.01 \\ 
+  Trait x forcing & 0.20 & -0.06 & 0.09 & 0.30 & 0.46 \\ 
+  Trait x chilling & 0.16 & -0.34 & -0.04 & 0.37 & 0.65 \\ 
+  Trait x photoperiod & -0.20 & -0.34 & -0.26 & -0.15 & -0.07 \\ 
+  \end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+ \caption{Summary output from a joint Bayesian model of branch wood density and budburst phenology in which species are partially pooled. For this model the trait data was rescaled by 10 and environmental cues were included as $z$-scored continuous variables, allowing comparisons to be made across cues.} 
+\label{tabSSD}
+\begin{tabular}{rrrrrr}
+  \hline
+ & Mean & 5\% & 25\% & 75\% & 95\% \\ 
+  \hline
+Transect & 7.2 & 4.4 & 6.0 & 8.4 & 10.0 \\ 
+  Latitude & 0.04 & 0.01 & 0.02 & 0.05 & 0.06 \\ 
+  Transect x latitude & -0.15 & -0.21 & -0.17 & -0.12 & -0.09 \\ 
+  Forcing & -14.91 & -22.87 & -17.59 & -11.74 & -8.63 \\ 
+  Chilling & -20.94 & -33.15 & -25.21 & -16.26 & -9.75 \\ 
+  Photoperiod & -0.61 & -4.12 & -2.14 & 0.82 & 3.30 \\ 
+  Trait x forcing & 1.73 & -0.26 & 0.89 & 2.53 & 3.75 \\ 
+  Trait x chilling & 2.66 & -0.94 & 1.32 & 4.04 & 6.11 \\ 
+  Trait x photoperiod & -0.93 & -1.99 & -1.38 & -0.51 & 0.19 \\ 
+  \end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Summary output from a joint Bayesian model of leaf mass area and budburst phenology in which species are partially pooled. For this model the trait data was rescaled by 100 and environmental cues were included as $z$-scored continuous variables, allowing comparisons to be made across cues.} 
+\label{tabLMA}
+\begin{tabular}{rrrrrr}
+  \hline
+ & Mean & 5\% & 25\% & 75\% & 95\% \\ 
+  \hline
+Transect & -0.22 & -0.27 & -0.24 & -0.20 & -0.18 \\ 
+  Latitude & -0.0015 & -0.0020 & -0.0017 & -0.0014 & -0.0011 \\ 
+  Transect x latitude & 0.0048 & 0.0038 & 0.0044 & 0.0052 & 0.0058 \\ 
+  Forcing & -2.68 & -19.52 & -9.07 & 4.01 & 13.94 \\ 
+  Chilling & -2.67 & -30.26 & -13.87 & 8.06 & 26.04 \\ 
+  Photoperiod & -13.97 & -23.12 & -18.10 & -10.12 & -3.54 \\ 
+  Trait x forcing & -0.59 & -1.97 & -1.15 & -0.04 & 0.83 \\ 
+  Trait x chilling & -0.87 & -3.29 & -1.80 & 0.09 & 1.43 \\ 
+  Trait x photoperiod & 0.89 & 0.01 & 0.57 & 1.24 & 1.65 \\ 
+  \end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Summary output from a joint Bayesian model of leaf nitrogen content and budburst phenology in which species are partially pooled. The model includes environmental cues as $z$-scored continuous variables, allowing comparisons to be made across cues.} 
+\label{tabLNC}
+\begin{tabular}{rrrrrr}
+  \hline
+ & mean & 5\% & 25\% & 75\% & 95\% \\ 
+  \hline
+Transect & -4.71 & -12.82 & -8.03 & -1.40 & 3.24 \\ 
+  Latitude & -0.14 & -0.21 & -0.17 & -0.11 & -0.06 \\ 
+  Transect x latitude & 0.04 & -0.13 & -0.03 & 0.11 & 0.22 \\ 
+  Forcing & -14.43 & -32.60 & -21.41 & -7.56 & 3.76 \\ 
+  Chilling & -35.11 & -68.11 & -47.92 & -22.15 & -4.07 \\ 
+  Photoperiod & 6.39 & -2.39 & 2.55 & 9.84 & 16.53 \\ 
+  Trait x forcing & 0.45 & -1.26 & -0.19 & 1.13 & 2.04 \\ 
+  Trait x chilling & 2.07 & -0.81 & 0.96 & 3.24 & 4.82 \\ 
+  Trait x photoperiod & -0.91 & -1.69 & -1.22 & -0.61 & -0.11 \\ 
+  \end{tabular}
+\end{table}\clearpage
+
+
+\begin{table}[ht]
+\centering
+\caption{Summary output from a joint Bayesian model of height and budburst phenology in which species are partially pooled and we include all two-way interactions between our three cues.} 
+\label{tabHtInt}
+\begin{tabular}{rrrrrr}
+  \hline
+ & Mean & 5\% & 25\% & 75\% & 95\% \\ 
+  \hline
+Transect & 7.53 & -1.06 & 3.97 & 11.04 & 16.36 \\ 
+  Latitude & 0.05 & -0.03 & 0.02 & 0.08 & 0.13 \\ 
+  Transect x latitude & -0.20 & -0.39 & -0.28 & -0.12 & -0.01 \\ 
+  Forcing & -9.73 & -12.03 & -10.47 & -8.86 & -7.79 \\ 
+  Chilling & -13.75 & -18.29 & -15.37 & -12.04 & -9.64 \\ 
+  Photoperiod & -2.57 & -4.16 & -3.29 & -1.92 & -0.82 \\ 
+  Forcing x photoperiod & 0.12 & -0.98 & -0.32 & 0.56 & 1.22 \\ 
+  Forcing x chilling & 7.98 & 6.18 & 7.29 & 8.69 & 9.69 \\ 
+  Chilling x photoperiod & -0.35 & -1.77 & -0.93 & 0.22 & 1.09 \\ 
+  Trait x forcing & 0.24 & -0.11 & 0.10 & 0.38 & 0.59 \\ 
+  Trait x chilling & 0.36 & -0.47 & 0.03 & 0.70 & 1.16 \\ 
+  Trait x photoperiod & -0.35 & -0.53 & -0.42 & -0.28 & -0.16 \\ 
+  \end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Summary output from a joint Bayesian model of diameter at breast height and budburst phenology in which species are partially pooled and we include all two-way interactions between our three cues.} 
+\label{tabDBHInt}
+\begin{tabular}{rrrrrr}
+  \hline
+ & Mean & 5\% & 25\% & 75\% & 95\% \\ 
+  \hline
+Transect & -23.48 & -41.64 & -30.86 & -15.98 & -4.80 \\ 
+  Latitude & 0.17 & 0.01 & 0.11 & 0.24 & 0.33 \\ 
+  Transect x latitude & 0.50 & 0.10 & 0.34 & 0.67 & 0.90 \\ 
+  Forcing & -8.72 & -10.76 & -9.59 & -7.94 & -6.43 \\ 
+  Chilling & -12.31 & -16.82 & -14.02 & -10.61 & -7.39 \\ 
+  Photoperiod & -4.05 & -6.27 & -4.78 & -3.26 & -2.06 \\ 
+  Forcing x photoperiod & 1.91 & -158.44 & -62.65 & 69.81 & 163.38 \\ 
+  Forcing x chilling & 7.93 & 6.08 & 7.24 & 8.64 & 9.74 \\ 
+  Chilling x photoperiod & -0.23 & -1.72 & -0.84 & 0.36 & 1.32 \\ 
+  Trait x forcing & 0.12 & -0.13 & 0.01 & 0.22 & 0.39 \\ 
+  Trait x chilling & 0.24 & -0.31 & 0.02 & 0.47 & 0.80 \\ 
+  Trait x photoperiod & -0.21 & -0.35 & -0.26 & -0.15 & -0.07 \\ 
+  \end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Summary output from a joint Bayesian model of wood density and budburst phenology in which species are partially pooled and we include all two-way interactions between our three cues.} 
+\label{tabSSDInt}
+\begin{tabular}{rrrrrr}
+  \hline
+ & Mean & 5\% & 25\% & 75\% & 95\% \\ 
+  \hline
+Transect & 7.07 & 4.07 & 5.91 & 8.23 & 9.95 \\ 
+  Latitude & 0.03 & 0.01 & 0.02 & 0.04 & 0.06 \\ 
+  Transect x latitude & -0.14 & -0.21 & -0.17 & -0.12 & -0.08 \\ 
+  Forcing & -14.36 & -22.03 & -16.99 & -11.50 & -7.75 \\ 
+  Chilling & -25.12 & -39.27 & -30.21 & -19.52 & -12.69 \\ 
+  Photoperiod & 0.08 & -3.87 & -1.79 & 1.61 & 4.55 \\ 
+  Forcing x photoperiod & 0.39 & -56.64 & -22.57 & 23.96 & 56.39 \\ 
+  Forcing x chilling & 7.98 & 6.22 & 7.31 & 8.66 & 9.74 \\ 
+  Chilling x photoperiod & -0.35 & -1.81 & -0.97 & 0.23 & 1.17 \\ 
+  Trait x forcing & 1.69 & -0.34 & 0.87 & 2.55 & 3.72 \\ 
+  Trait x chilling & 3.85 & 0.15 & 2.37 & 5.34 & 7.64 \\ 
+  Trait x photoperiod & -1.11 & -2.35 & -1.58 & -0.60 & 0.07 \\ 
+  \end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Summary output from a joint Bayesian model of leaf mass area and budburst phenology in which species are partially pooled and we include all two-way interactions between our three cues. } 
+\label{tabLMAInt}
+\begin{tabular}{rrrrrr}
+  \hline
+ & Mean & 5\% & 25\% & 75\% & 95\% \\ 
+  \hline
+Transect & -22.73 & -27.31 & -24.66 & -20.82 & -18.07 \\ 
+  Latitude & -0.16 & -0.20 & -0.18 & -0.14 & -0.11 \\ 
+  Transect x latitude & 0.50 & 0.40 & 0.46 & 0.54 & 0.60 \\ 
+  Forcing & -0.81 & -17.62 & -7.80 & 6.07 & 15.36 \\ 
+  Chilling & 2.56 & -33.76 & -14.13 & 18.04 & 41.94 \\ 
+  Photoperiod & -14.26 & -24.91 & -18.30 & -10.29 & -3.56 \\ 
+  Forcing x photoperiod & 0.19 & -0.96 & -0.28 & 0.66 & 1.31 \\ 
+  Forcing x chilling & 8.04 & 6.59 & 7.45 & 8.63 & 9.49 \\ 
+  Chilling x photoperiod & -0.45 & -1.69 & -0.98 & 0.04 & 0.86 \\ 
+  Trait x forcing & -0.69 & -2.06 & -1.27 & -0.10 & 0.73 \\ 
+  Trait x chilling & -1.29 & -4.56 & -2.59 & 0.08 & 1.75 \\ 
+  Trait x photoperiod & 0.89 & -0.00 & 0.58 & 1.22 & 1.73 \\ 
+  \end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Summary output from a joint Bayesian model of leaf nitrogen content and budburst phenology in which species are partially pooled and we include all two-way interactions between our three cues.} 
+\label{tabLNCInt}
+\begin{tabular}{rrrrrr}
+  \hline
+ & Mean & 5\% & 25\% & 75\% & 95\% \\ 
+  \hline
+Transect & -5.16 & -13.48 & -8.37 & -1.90 & 2.90 \\ 
+  Latitude & -0.14 & -0.22 & -0.17 & -0.11 & -0.06 \\ 
+  Transect x latitude & 0.05 & -0.12 & -0.02 & 0.12 & 0.23 \\ 
+  Forcing & -15.23 & -35.95 & -22.27 & -8.04 & 4.59 \\ 
+  Chilling & -43.14 & -88.88 & -57.98 & -25.91 & -6.55 \\ 
+  Photoperiod & 6.89 & -1.71 & 3.13 & 10.32 & 16.46 \\ 
+  Forcing x photoperiod & 0.03 & -59.47 & -24.07 & 25.22 & 58.06 \\ 
+  Forcing x chilling & 8.00 & 6.24 & 7.32 & 8.71 & 9.68 \\ 
+  Chilling x photoperiod & -0.44 & -1.91 & -1.02 & 0.14 & 1.03 \\ 
+  Trait x forcing & 0.56 & -1.23 & -0.09 & 1.26 & 2.32 \\ 
+  Trait x chilling & 2.73 & -0.58 & 1.33 & 4.15 & 6.19 \\ 
+  Trait x photoperiod & -0.95 & -1.74 & -1.26 & -0.64 & -0.18 \\ 
+  \end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Summary output from a joint Bayesian model of height and budburst phenology in which species are partially pooled. We include a dummy variable to estimate the variation due to differences between trees and shrubs and including interactions between our three cues. } 
+\label{tabHtIntTS}
+\begin{tabular}{rrrrrr}
+  \hline
+ & Mean & 5\% & 25\% & 75\% & 95\% \\ 
+  \hline
+Transect & 9.27 & 0.34 & 5.58 & 12.94 & 17.83 \\ 
+  Latitude & 0.05 & -0.03 & 0.02 & 0.08 & 0.13 \\ 
+  Transect x latitude & -0.24 & -0.43 & -0.32 & -0.16 & -0.05 \\ 
+  Plant Type & -6.96 & -8.17 & -7.48 & -6.46 & -5.73 \\ 
+  Forcing & -12.03 & -18.35 & -14.05 & -9.69 & -6.51 \\ 
+  Chilling & -18.74 & -32.02 & -23.50 & -13.52 & -7.68 \\ 
+  Photoperiod & -2.03 & -5.29 & -3.34 & -0.78 & 1.56 \\ 
+  Forcing x photoperiod & 0.21 & -0.87 & -0.23 & 0.64 & 1.29 \\ 
+  Forcing x chilling & 7.99 & 6.17 & 7.32 & 8.69 & 9.73 \\ 
+  Chilling x photoperiod & -0.36 & -1.82 & -0.97 & 0.20 & 1.14 \\ 
+  Trait x forcing & 0.41 & -0.33 & 0.12 & 0.72 & 1.14 \\ 
+  Trait x chilling & 0.82 & -0.72 & 0.18 & 1.49 & 2.36 \\ 
+  Trait x photoperiod & -0.21 & -0.63 & -0.39 & -0.03 & 0.24 \\ 
+  \end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Summary output from a joint Bayesian model of diameter at breast height and budburst phenology in which species are partially pooled and including interactions between cues. The model includes environmental cues as $z$-scored continuous variables, allowing comparisons to be made across cues.} 
+\label{tabDBHIntTS}
+\begin{tabular}{rrrrrr}
+  \hline
+ & Mean & 5\% & 25\% & 75\% & 95\% \\ 
+  \hline
+Transect & -22.52 & -40.72 & -29.86 & -15.04 & -4.74 \\ 
+  Latitude & 0.16 & 0.01 & 0.10 & 0.23 & 0.32 \\ 
+  Transect x latitude & 0.48 & 0.08 & 0.31 & 0.64 & 0.87 \\ 
+  Plant Type & -9.57 & -11.46 & -10.35 & -8.81 & -7.73 \\ 
+  Forcing & -9.10 & -12.43 & -10.17 & -8.03 & -5.87 \\ 
+  Chilling & -13.09 & -19.77 & -15.11 & -10.92 & -7.00 \\ 
+  Photoperiod & -3.20 & -5.02 & -3.90 & -2.62 & -1.01 \\ 
+  Forcing x photoperiod & 0.23 & -0.87 & -0.22 & 0.65 & 1.32 \\ 
+  Forcing x chilling & 7.99 & 6.26 & 7.32 & 8.68 & 9.70 \\ 
+  Chilling x photoperiod & -0.33 & -1.75 & -0.92 & 0.25 & 1.18 \\ 
+  Trait x forcing & -0.00 & -0.48 & -0.20 & 0.20 & 0.50 \\ 
+  Trait x chilling & 0.11 & -0.89 & -0.28 & 0.52 & 1.10 \\ 
+  Trait x photoperiod & -0.07 & -0.37 & -0.19 & 0.04 & 0.22 \\ 
+  \end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Summary output from a joint Bayesian model of wood density and budburst phenology in which species are partially pooled and including interactions between cues. The model includes environmental cues as $z$-scored continuous variables, allowing comparisons to be made across cues.} 
+\label{tabSSDIntTS}
+\begin{tabular}{rrrrrr}
+  \hline
+ & Mean & 5\% & 25\% & 75\% & 95\% \\ 
+  \hline
+Transect & 6.99 & 4.11 & 5.84 & 8.16 & 9.77 \\ 
+  Latitude & 0.03 & 0.01 & 0.02 & 0.04 & 0.06 \\ 
+  Transect x latitude & -0.14 & -0.20 & -0.17 & -0.12 & -0.08 \\ 
+  Plant Type & -0.25 & -0.66 & -0.41 & -0.08 & 0.14 \\ 
+  Forcing & -14.75 & -22.65 & -17.64 & -11.60 & -7.45 \\ 
+  Chilling & -25.44 & -41.54 & -31.29 & -18.90 & -11.17 \\ 
+  Photoperiod & -0.98 & -5.39 & -2.73 & 0.77 & 3.63 \\ 
+  Forcing x photoperiod & 0.17 & -0.91 & -0.27 & 0.61 & 1.28 \\ 
+  Forcing x chilling & 8.00 & 6.25 & 7.32 & 8.69 & 9.66 \\ 
+  Chilling x photoperiod & -0.39 & -1.90 & -1.00 & 0.22 & 1.12 \\ 
+  Trait x forcing & 1.70 & -0.50 & 0.88 & 2.57 & 3.74 \\ 
+  Trait x chilling & 3.77 & -0.41 & 2.14 & 5.42 & 7.82 \\ 
+  Trait x photoperiod & -0.76 & -2.01 & -1.30 & -0.26 & 0.56 \\ 
+  \end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Summary output from a joint Bayesian model of leaf mass area and budburst phenology in which species are partially pooled and including interactions between cues. The model includes environmental cues as $z$-scored continuous variables, allowing comparisons to be made across cues.} 
+\label{tabLMAIntTS}
+\begin{tabular}{rrrrrr}
+  \hline
+ & Mean & 5\% & 25\% & 75\% & 95\% \\ 
+  \hline
+Transect & -21.98 & -26.51 & -23.86 & -20.15 & -17.46 \\ 
+  Latitude & -0.15 & -0.20 & -0.17 & -0.14 & -0.11 \\ 
+  Transect x latitude & 0.48 & 0.38 & 0.44 & 0.52 & 0.58 \\ 
+  Plant Type & -0.27 & -0.82 & -0.49 & -0.04 & 0.28 \\ 
+  Forcing & -0.24 & -17.81 & -7.54 & 6.57 & 17.17 \\ 
+  Chilling & -1.63 & -33.79 & -14.20 & 11.49 & 29.01 \\ 
+  Photoperiod & -15.57 & -26.45 & -19.87 & -11.35 & -4.68 \\ 
+  Forcing x photoperiod & 0.16 & -0.92 & -0.27 & 0.59 & 1.26 \\ 
+  Forcing x chilling & 8.00 & 6.23 & 7.33 & 8.69 & 9.69 \\ 
+  Chilling x photoperiod & -0.40 & -1.85 & -1.00 & 0.18 & 1.08 \\ 
+  Trait x forcing & -0.74 & -2.16 & -1.32 & -0.14 & 0.70 \\ 
+  Trait x chilling & -0.95 & -3.58 & -2.03 & 0.11 & 1.69 \\ 
+  Trait x photoperiod & 1.00 & 0.10 & 0.66 & 1.36 & 1.85 \\ 
+  \end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Summary output from a joint Bayesian model of leaf nitrogen content and budburst phenology in which species are partially pooled and including interactions between cues. The model includes environmental cues as $z$-scored continuous variables, allowing comparisons to be made across cues.} 
+\label{tabLNCIntTS}
+\begin{tabular}{rrrrrr}
+  \hline
+ & Mean & 5\% & 25\% & 75\% & 95\% \\ 
+  \hline
+Transect & -4.98 & -13.02 & -8.28 & -1.81 & 3.18 \\ 
+  Latitude & -0.14 & -0.22 & -0.17 & -0.11 & -0.06 \\ 
+  Transect x latitude & 0.05 & -0.13 & -0.02 & 0.12 & 0.22 \\ 
+  Plant Type & 0.08 & -0.55 & -0.19 & 0.33 & 0.72 \\ 
+  Forcing & -15.53 & -33.69 & -22.35 & -8.58 & 1.69 \\ 
+  Chilling & -42.01 & -80.45 & -55.41 & -28.07 & -6.56 \\ 
+  Photoperiod & 6.53 & -2.63 & 2.63 & 10.21 & 16.62 \\ 
+  Forcing x photoperiod & -0.02 & -58.40 & -24.25 & 23.81 & 57.27 \\ 
+  Forcing x chilling & 8.02 & 6.25 & 7.35 & 8.72 & 9.75 \\ 
+  Chilling x photoperiod & -0.41 & -1.85 & -1.01 & 0.16 & 1.09 \\ 
+  Trait x forcing & 0.58 & -0.97 & -0.06 & 1.23 & 2.12 \\ 
+  Trait x chilling & 2.66 & -0.61 & 1.45 & 3.97 & 5.67 \\ 
+  Trait x photoperiod & -0.93 & -1.73 & -1.26 & -0.60 & -0.09 \\ 
+  \end{tabular}
+\end{table}
+
+\clearpage
+
+\bibliographystyle{refs/bibstyles/amnat}% 
+\bibliography{refs/biblio.bib}
+\clearpage
+
+\end{document}

@@ -1,0 +1,115 @@
+%%% start preambling . . .  %%%
+\documentclass{article}
+
+% required 
+\usepackage[hyphens]{url} % this wraps my URL versus letting it spill across the page, a bad habit LaTeX has
+
+\usepackage{Sweave}
+\usepackage{graphicx}
+\usepackage{natbib}
+\usepackage{amsmath}
+\usepackage{textcomp}
+\usepackage{float}
+\usepackage[utf8]{inputenc} % allow funny letters in citations 
+\usepackage[nottoc]{tocbibind} %should add References to the table of contents?
+\usepackage{amsmath} % making nice equations  
+\usepackage{listings} % add in stan code
+\usepackage{xcolor}
+\usepackage{capt-of}%allows me to set a caption for code in appendix 
+\usepackage[export]{adjustbox} % adding a box around a map
+
+% recommended! Uncomment the below line and change the path for your computer!
+% \SweaveOpts{prefix.string=/Users/Lizzie/Documents/git/teaching/demoSweave/Fig.s/demoFig, eps=FALSE} 
+%put your Fig.s in one place! Also, note that here 'Fig.s' is the folder and 'demoFig' is what each 
+% Fig. produced will be titled plus its number or label (e.g., demoFig-nqpbetter.pdf')
+% make your captioning look better
+\usepackage[small]{caption}
+\usepackage{setspace}
+\onehalfspacing
+
+\setlength{\captionmargin}{30pt}
+\setlength{\abovecaptionskip}{0pt}
+\setlength{\belowcaptionskip}{10pt}
+
+% optional: muck with spacing
+\topmargin -1.5cm        
+\oddsidemargin 0.5cm   
+\evensidemargin 0.5cm  % same as oddsidemargin but for left-hand pages
+\textwidth 15.59cm
+\textheight 21.94cm 
+% \renewcommand{\baselinestretch}{1.5} % 1.5 lines between lines
+\parindent 0pt		  % sets leading space for paragraphs
+% optional: cute, fancy headers
+% more optionals! %
+
+\usepackage{xr-hyper} %refer to Fig.s in another document
+%\graphicspath{ {./DoseResponse_WriteupImages/} }% tell latex where to find photos 
+\externaldocument{traitPhenoSM}
+
+%%% end preambling. %%%
+
+\begin{document}
+
+%\renewcommand{\refname}{\CHead{}}%not sure what this was supposed to do 
+\renewcommand{\bibname}{References}%names reference list 
+
+\SweaveOpts{concordance=TRUE} % For RStudio hiccups
+
+%Alternate title ideas: 
+% a) Photoperiod shows strong relationships with leaf and wood traits but not woody plant budburst --- too bold not very representative
+% b) Differences in leaf and wood traits predict phenological sensitivity to daylength more than temperature
+% c) Photoperiod more than temperature cues plant trait effects on phenologies
+% d) Photoperiod more than temperature cues plant trait relative to phenologies %relationships with phenologies
+% d) Tradeoffs between tree traits predict phenological sensitivity to daylength more than temperature
+%Fatih: I think this title coudl be more interesting. Maybe something about the syndromes? I will think more on this
+\title{Traits predict forest phenological responses to photoperiod more than temperature} 
+
+\author{Deirdre Loughnan$^1$, Faith A M Jones$^1,^2$, and E M Wolkovich$^{1,3,4}$}
+\date{} 
+\maketitle 
+
+$^1$ Department of Forest and Conservation, Faculty of Forestry, University of British Columbia, 2424 Main Mall
+Vancouver, BC Canada V6T 1Z4.  \\
+
+$^2$ Department of Wildlife, Fish and Environmental Studies, Swedish University of Agricultural Sciences, 901 83 Umeå, Sweden. \\
+
+$^3$ Arnold Arboretum of Harvard University, 1300 Centre Street, Boston, Massachusetts, USA;\\
+
+$^4$ Organismic \& Evolutionary Biology, Harvard University, 26 Oxford Street, Cambridge, Massachusetts, USA;\\
+
+% Ecology letters 
+% functional ecology
+% Ecology 
+% Journal of Ecology 
+
+Corresponding Author: 
+Deirdre Loughnan \\
+deirdre.loughnan@ubc.ca \\
+604-802-6917\\
+6270 University Blvd \#4200, \\
+Vancouver, BC V6T 1Z4\\
+Canada\\
+
+Faith A M Jone: faith.jones@slu.se\\
+E M Wolkovich: e.wolkovich@ubc.ca\\
+
+Running title: Traits mediate budburst responses to photoperiod\\
+Keywords: Phenology, Budburst, Plant traits, Forest communities, Chilling, Forcing, Photoperiod\\
+Article type: letter\\
+
+Abstract length: 154\\
+Main text length: 4326\\ %excluding abstract, acknowledgements, references, table and figure legends
+Number of references: 65\\
+Number of figures: 4\\
+
+\section*{Competing interests}
+The authors have no competing interests. \\
+
+\section*{Author contributions}
+Both D.L. and E.M.W. conceived the study, D.L., F.A.J. and E.M.W. all contributed to the analysis and code and contributed to the writing and revision of the manuscript. DL led field and experimental data collection.\\
+
+\section*{Data availability}
+The phenology data used in this study is published on the Knowledge Network of Biocomplexity for both the eastern transect (urn:uuid:efeccd2b-b850-4b48-b721-9bed8040562e) and western transect (doi:10.5063/F1W66J82). Trait data from the eastern transect is available through the Harvard Forest Data Archive (doi:10.6073/pasta/dc68c63764f0c5edf6f09e7a60a0468a). Trait data from the western transect will be published on the Knowledge Network of Biocomplexity.
+
+
+\end{document}
