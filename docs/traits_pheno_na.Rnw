@@ -1,4 +1,5 @@
-
+% This code is taken from OSPREE/photoperiod doc
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%START PREAMBLE THAT IS THE SAME FOR ALL EXAMPLES
 \documentclass{article}
 
 %Required: You must have these
