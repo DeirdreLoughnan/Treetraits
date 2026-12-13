@@ -67,7 +67,7 @@
 
 \begin{figure}[ht]\centering\hfill
  \centering
- \includegraphics[width=1 \textwidth]{..//analysis/figures/dotShrubTreeHtCNHundo.pdf}
+ \includegraphics[width=1.1 \textwidth]{..//analysis/figures/dotShrubTreeHtCNHundo_Dec9.pdf}
 \caption{We found the estimated day of budburst differed between our full model (intercept plus cues, depicted as triangles for high cues and as circles for low cues), versus the intercepts only model (without cues, shown as squares). Species are ordered in increasing budburst dates for both the (a, c) eastern (b, d) and western populations, and in general span from early budbursting shrubs shown in red, to late budbursting trees shown in blue. (a, b) For traits such as height we found distinct partitioning of budburst across shrub and tree species, but this was not the case for all traits, (c, d)  with the ranked order of species in our model of leaf nitrogen content exhibiting a highly mixed budburst order for our shrub and tree species. }
 \label{fig:bbShrubTree}
 \end{figure}
@@ -86,12 +86,11 @@
 \begin{figure}[ht]\centering\hfill
  \centering
  \includegraphics[width=1 \textwidth]{..//analysis/figures/phyloIntColor_Photoperiod.pdf}
-\caption{Phylogeny.}
+\caption{Despite morphological differences between species, within our forest communities the tree and shrub species are phylogenetically interspersed. This shared evolutionary history may explain why we do not observe clear patterns in species cue responses between tree and shrub species, as illustrated here a color gradient of the estimated photoperiod response across the phylogentic tree. Circles at the tree tips denote different groups of species, with trees and shrubs denoted using black and white circles respectively. Species from our eastern transect are denoted using purple circles, species from our western transect are denoted using yellow circles, and the three species that occur at all sites are denoted using orange circles.  }
 \label{fig:phylo}
 \end{figure}
 \newpage
 \clearpage
-
 
 \begin{table}[ht!]
 \centering
