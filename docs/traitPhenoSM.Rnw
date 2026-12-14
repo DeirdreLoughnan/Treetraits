@@ -52,7 +52,7 @@
 
 \SweaveOpts{concordance=TRUE} % For RStudio hiccups
 
-\title{Supplementary Material: Traits predict forest phenological responses to photoperiod more than temperature} 
+\title{Supplementary Material: Tradeoffs between traits relate to phenological sensitivity to daylength more than temperature} 
 \date{}
 \author{Deirdre Loughnan$^1$, Faith A M Jones$^1,^2$, and E M Wolkovich$^1$}
 \maketitle 
@@ -77,7 +77,7 @@
 \begin{figure}[ht]\centering\hfill
  \centering
  \includegraphics[width=1 \textwidth]{..//analysis/figures/cuetraitLat_treeShrub.pdf}
-\caption{Of the four traits with strong relationships with species photoperiod responses (a,b,d, and e), we found consistent trends in the directionality of these relationship for both trees and shrubs, but differences in their overall strength. Here tree species are shown in red and shrub species in blue. Each cross represents the 50\% uncertainty interval of the model estimates of a species trait value and estimated responses to cues. The blue dashed lines depict the linear relationship between shrub traits and estimated photoperiod responses, with the bands depicting the 90\% uncertainty interval, while the red dashed lines and bands depict the linear relationship between tree traits and estimated photoperiod responses and the 90\% uncertainty interval, respectively.}
+\caption{Of the four traits with strong relationships with species photoperiod responses (a,b,d, and e), we found consistent trends in the directionality of these relationships for both trees and shrubs, but differences in their overall strength. Here tree species are shown in red and shrub species in blue. Each cross represents the 50\% uncertainty interval of the model estimates of a species trait value and estimated responses to cues. The blue dashed lines depict the linear relationship between shrub traits and estimated photoperiod responses, with the bands depicting the 90\% uncertainty interval, while the red dashed lines and bands depict the linear relationship between tree traits and estimated photoperiod responses and the 90\% uncertainty interval, respectively.}
 \label{fig:cueTraitShrubTree}
 \end{figure}
 \newpage
@@ -86,7 +86,7 @@
 \begin{figure}[ht]\centering\hfill
  \centering
  \includegraphics[width=1 \textwidth]{..//analysis/figures/phyloIntColor_Photoperiod.pdf}
-\caption{Despite morphological differences between species, within our forest communities the tree and shrub species are phylogenetically interspersed. This shared evolutionary history may explain why we do not observe clear patterns in species cue responses between tree and shrub species, as illustrated here a color gradient of the estimated photoperiod response across the phylogentic tree. Circles at the tree tips denote different groups of species, with trees and shrubs denoted using black and white circles respectively. Species from our eastern transect are denoted using purple circles, species from our western transect are denoted using yellow circles, and the three species that occur at all sites are denoted using orange circles.  }
+\caption{Despite morphological differences, within our forest communities' tree and shrub species are phylogenetically interspersed. This shared evolutionary history may contribute to why we do not observe clear patterns in species cue responses between tree and shrub species, as illustrated here using a color gradient of the estimated photoperiod response across the phylogenetic tree. Circles at the tree tips denote different groups of species, with trees and shrubs denoted using black and white circles respectively. Species from our eastern transect are denoted using purple circles, species from our western transect are denoted using yellow circles, and the three species that occur at all sites are denoted using orange circles.  }
 \label{fig:phylo}
 \end{figure}
 \newpage
